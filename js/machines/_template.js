@@ -3,18 +3,18 @@
 
   1. Copy this file and rename it, for example to js/machines/stepper-motor.js
   2. Change id below to match the file name: 'stepper-motor'
-  3. In index.html, add a line above <script>Electrica.start();</script>:
+  3. In explorer.html, add a line above <script>Electrica.start();</script>:
        <script src="js/machines/stepper-motor.js"></script>
-  4. Open index.html in a browser and click your machine. If something is wrong,
+  4. Open explorer.html in a browser and click your machine. If something is wrong,
      the viewer shows the error and the file to check (more detail in the browser console, F12).
 
   Size and axes: the machines here are about 4 units across; keep yours similar so the
   camera framing works. Put the shaft of a rotating machine along the z axis.
 
-  This file is not listed in index.html, so the example does not appear on the site.
+  This file is not listed in explorer.html, so the example does not appear on the site.
 */
 Electrica.register({
-  id: 'solenoid-example',        // lower-case, no spaces; also the link: index.html#solenoid-example
+  id: 'solenoid-example',        // lower-case, no spaces; also the link: explorer.html#solenoid-example
   short: 'Solenoid',             // name in the machine list and on the rating plate
   name: 'Pull-type solenoid',    // large heading above the viewer
   kind: 'Static · DC',           // small line under the name in the list

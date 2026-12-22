@@ -1,134 +1,92 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Electrica Machine Atlas</title>
-  <meta name="description" content="Interactive 3D explorer of electrical machines: magnetic circuits, transformers, DC motor, induction motor and alternator, part by part, with the magnetic flux.">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <script>try { var t = localStorage.getItem('electrica-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/fresh.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electrica: electrical machines, taken apart</title>
+<meta name="description" content="Five electrical machines in 3D that come apart as you scroll: single-phase and distribution transformers, DC motor, induction motor and alternator. Also a working substation, a hydro plant and digital electronics.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- links from the earlier site, such as index.html#induction-motor, go to the new pages -->
+<script>(function(){var m=location.hash.slice(1);if(/^(transformer|distribution-transformer|dc-motor|induction-motor|alternator)$/.test(m))location.replace(m+'.html')})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/site-header.css">
 </head>
 <body>
-<div class="app" id="app">
-  <header class="top">
-    <div class="brand">
-      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#121C25"/><circle cx="12" cy="16" r="7" fill="none" stroke="#E38A50" stroke-width="2.4"/><circle cx="20" cy="16" r="7" fill="none" stroke="#5DB1FF" stroke-width="2.4"/></svg>
-      <div class="brand-t">
-        <p class="word">Electr<span>i</span>ca</p>
-        <p class="credit">Prepared by <b>Dr M. V. Srikanth</b>, EEE, VWU</p>
-      </div>
-    </div>
-    <div class="section">
-      <p class="sec-t">The electrical machine collection</p>
-      <p class="sec-s">Animations are slowed down. Ratings are examples for teaching.</p>
-    </div>
-    <nav class="sitenav" aria-label="Sections">
-      <a href="index.html" aria-current="page"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.2"/><path d="M8 2v3.8M8 10.2V14M2 8h3.8M10.2 8H14"/></svg>Machines</a>
-      <a href="substation.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 4.5 14.5M8 1.5l3.5 13M3.5 5h9M5.2 9h5.6M5.9 9l4.6 5.5M10.1 9l-4.6 5.5"/></svg>Power systems</a>
-      <a href="digital.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 11.5h3v-7h3.5v7h3.5v-7h3"/></svg>Digital</a>
-      <a href="films.html"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10"/><path d="M6.5 5.8v4.4L10.4 8z"/></svg>Films</a>
-    </nav>
-    <button type="button" class="theme-btn" id="themeBtn" data-mode="auto" aria-label="Colour theme">
-      <svg class="i-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path class="fillc" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg>
-      <svg class="i-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
-      <svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
-    </button>
-  </header>
-
-  <div class="rail">
-    <section class="mach" aria-labelledby="machH">
-      <h2 class="eyebrow" id="machH">Machine</h2>
-      <div class="machines" id="machines"></div>
-    </section>
-
-    <section class="partsSec" aria-labelledby="partsH">
-      <h2 class="eyebrow" id="partsH">Components <span id="count"></span></h2>
-      <ol class="parts" id="parts"></ol>
-    </section>
+<header class="top">
+  <a class="brand" href="index.html" aria-label="Electrica home">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#121C25"/><circle cx="12" cy="16" r="7" fill="none" stroke="#E38A50" stroke-width="2.4"/><circle cx="20" cy="16" r="7" fill="none" stroke="#5DB1FF" stroke-width="2.4"/></svg>
+    <span class="brand-t"><span class="word">Electr<span>i</span>ca</span><span class="credit">Prepared by <b>Dr M. V. Srikanth</b>, EEE, VWU</span></span>
+  </a>
+  <nav class="sitenav" aria-label="Sections">
+    <a href="index.html" aria-current="page"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.2"/><path d="M8 2v3.8M8 10.2V14M2 8h3.8M10.2 8H14"/></svg>Machines</a>
+    <a href="substation.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 4.5 14.5M8 1.5l3.5 13M3.5 5h9M5.2 9h5.6M5.9 9l4.6 5.5M10.1 9l-4.6 5.5"/></svg>Power systems</a>
+    <a href="digital.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 11.5h3v-7h3.5v7h3.5v-7h3"/></svg>Digital</a>
+    <a href="films.html"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10"/><path d="M6.5 5.8v4.4L10.4 8z"/></svg>Films</a>
+  </nav>
+</header>
+<main>
+ <section class="lead">
+  <div>
+   <h1>Electrical machines, taken apart</h1>
+   <p>Five machines, drawn in 3D to real proportions. Scroll and each one comes to pieces. You can see what every part is for, change the load, and work through the numbers.</p>
+   <p class="go"><a href="transformer.html">Start with the transformer</a></p>
   </div>
+  <img src="media/machines/induction-motor-open.webp" alt="An induction motor in exploded view: cowl, fan, frame, stator, rotor and end shield in a line" width="960" height="840">
+ </section>
 
-  <main class="bay">
-    <div class="viewer" id="viewer">
-      <div class="vhead">
-        <div class="bay-head">
-          <h1 id="mName">Electrical machines</h1>
-          <p id="mSub">Loading</p>
-        </div>
-        <div class="viewtools">
-          <button type="button" class="tool" id="focusBtn" aria-pressed="false">Focus view</button>
-          <button type="button" class="tool" id="fsBtn" hidden>Full screen</button>
-        </div>
-      </div>
-      <!-- the figure card: Fig number, title, hint and live readout sit in its corners -->
-      <div class="stage" id="stage">
-        <div class="markers" id="markers" hidden></div>
-        <div class="status" id="status">Preparing machine geometry</div>
-        <p class="corner c-fig" id="cFig">Fig 1</p>
-        <p class="corner c-title" id="cTitle"></p>
-        <p class="corner c-hint" title="Drag to orbit · Scroll or pinch to zoom · Click a part">Drag to orbit · Click a part</p>
-        <p class="corner c-read" id="cRead"></p>
-        <div class="scope" id="scope" hidden>
-          <div class="legend" id="legend"></div>
-          <canvas id="scopeC" aria-label="Waveforms for this machine"></canvas>
-          <p class="scope-note" id="scopeNote"></p>
-        </div>
-      </div>
-      <div class="dock">
-        <div class="walk" id="walk" hidden>
-          <button type="button" id="prev">Previous</button>
-          <p id="walkText"></p>
-          <button type="button" id="next">Next</button>
-        </div>
-        <div class="controls">
-          <div class="seg" role="group" aria-label="View">
-            <button type="button" data-mode="assembled" aria-pressed="true">Assembled</button>
-            <button type="button" data-mode="cutaway" aria-pressed="false">Cutaway</button>
-            <button type="button" data-mode="exploded" aria-pressed="false">Exploded</button>
-            <button type="button" data-mode="walkthrough" aria-pressed="false">Walkthrough</button>
-            <button type="button" data-mode="flux" aria-pressed="false">Flux</button>
-          </div>
-          <button type="button" class="run" id="run" aria-pressed="false">Run</button>
-          <label class="slider" for="sep">Separation <input type="range" id="sep" min="0" max="100" value="0"><output id="sepOut" for="sep">0%</output></label>
-        </div>
-      </div>
-    </div>
-  </main>
+ <section aria-labelledby="mh">
+  <h2 id="mh">The machines</h2>
+  <div class="grid">
+  <a class="mc" href="transformer.html">
+   <span class="pic"><img src="media/machines/transformer.webp" alt="Single-phase transformer, assembled" width="960" height="840"><img class="open" src="media/machines/transformer-open.webp" alt="" width="960" height="840" loading="lazy"></span>
+   <span class="nm"><b>Single-phase transformer</b><span>2 kVA · 230 / 115 V</span></span>
+   <span class="tx">Two coils on one steel core. The place to start: flux, turns ratio, losses and regulation.</span>
+  </a>
+  <a class="mc" href="distribution-transformer.html">
+   <span class="pic"><img src="media/machines/distribution-transformer.webp" alt="Distribution transformer, assembled" width="960" height="840"><img class="open" src="media/machines/distribution-transformer-open.webp" alt="" width="960" height="840" loading="lazy"></span>
+   <span class="nm"><b>Distribution transformer</b><span>1 MVA · 11 kV / 433 V</span></span>
+   <span class="tx">Three phases in a tank of oil: Dyn11, tap changer, radiators, conservator and Buchholz relay.</span>
+  </a>
+  <a class="mc" href="dc-motor.html">
+   <span class="pic"><img src="media/machines/dc-motor.webp" alt="DC shunt motor, assembled" width="960" height="840"><img class="open" src="media/machines/dc-motor-open.webp" alt="" width="960" height="840" loading="lazy"></span>
+   <span class="nm"><b>DC shunt motor</b><span>1.5 kW · 220 V</span></span>
+   <span class="tx">Follow one armature coil from slot to commutator, then watch the torque and the back EMF.</span>
+  </a>
+  <a class="mc" href="induction-motor.html">
+   <span class="pic"><img src="media/machines/induction-motor.webp" alt="Induction motor, assembled" width="960" height="840"><img class="open" src="media/machines/induction-motor-open.webp" alt="" width="960" height="840" loading="lazy"></span>
+   <span class="nm"><b>Induction motor</b><span>3.7 kW · 415 V</span></span>
+   <span class="tx">A magnetic field that turns, and a rotor that never quite keeps up with it.</span>
+  </a>
+  <a class="mc" href="alternator.html">
+   <span class="pic"><img src="media/machines/alternator.webp" alt="Alternator, assembled" width="960" height="840"><img class="open" src="media/machines/alternator-open.webp" alt="" width="960" height="840" loading="lazy"></span>
+   <span class="nm"><b>Alternator</b><span>50 kVA · 415 V</span></span>
+   <span class="tx">Poles that sweep past coils. Hold the voltage steady yourself, or let the regulator do it.</span>
+  </a>
+   <div class="mc free">
+    <b>Prefer to explore freely?</b>
+    <p>The 3D explorer has the same five machines without the story. Run them, cut them open, slide the parts apart and look at the flux.</p>
+    <p><a href="explorer.html">Open the 3D explorer</a></p>
+   </div>
+  </div>
+ </section>
 
-  <aside class="info" id="info">
-    <section class="detail empty" id="detail" aria-live="polite"></section>
-    <section class="plate" id="plate" aria-label="Rating plate"></section>
-    <section class="calc" id="calc" hidden></section>
-    <section class="principle" id="principle"></section>
-  </aside>
-</div>
-
-<!-- Header theme switch (light, dark or follow the computer) -->
-<script src="js/site.js"></script>
-<script src="js/ux.js"></script>
-
-<!-- 3D library (three.js r128), kept in this folder so the site also works offline -->
-<script src="js/vendor/three.min.js"></script>
-<script src="js/vendor/OrbitControls.js"></script>
-
-<!-- The viewer and page logic -->
-<script src="js/core.js"></script>
-
-<!-- One file per machine. They appear in the list in this order.
-     To add a machine: copy js/machines/_template.js, then add its script line here. -->
-<script src="js/machines/magnetic-circuit-series.js"></script>
-<script src="js/machines/magnetic-circuit-parallel.js"></script>
-<script src="js/machines/transformer.js"></script>
-<script src="js/machines/distribution-transformer.js"></script>
-<script src="js/machines/dc-motor.js"></script>
-<script src="js/machines/induction-motor.js"></script>
-<script src="js/machines/alternator.js"></script>
-
-<script>Electrica.start();</script>
+ <section aria-labelledby="oh">
+  <h2 id="oh">Also in Electrica</h2>
+  <div class="more">
+   <a href="substation.html"><span>Power systems</span><b>Zone substation</b><span class="tx">A working 110 / 22 kV substation. Switch it, isolate it and watch what stays live.</span></a>
+   <a href="hydro.html"><span>Power systems</span><b>Hydro power plant</b><span class="tx">Three 40 MW units, from the reservoir through the surge tank to the line.</span></a>
+   <a href="digital.html"><span>Digital</span><b>Number systems</b><span class="tx">Radix conversion, complements and codes, worked from the numbers you type.</span></a>
+   <a href="films.html"><span>Films</span><b>Prim and Sec</b><span class="tx">The two windings of a transformer talk through how it works.</span></a>
+  </div>
+ </section>
+</main>
+<footer>
+ <p>Prepared by Dr M. V. Srikanth, EEE, VWU</p>
+ <p><a href="index.html">Machines</a> · <a href="substation.html">Power systems</a> · <a href="digital.html">Digital</a> · <a href="films.html">Films</a></p>
+ <p>Page style after “Anatomy of a watch” by Anthony Morris &amp; Claude</p>
+</footer>
 </body>
 </html>

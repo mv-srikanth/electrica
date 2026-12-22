@@ -1,0 +1,47 @@
+/* Electrica: the Machines page, which is also the home page. */
+:root{color-scheme:light;--ink:#1c1a17;--mute:#4d4840;--acc:#96480f;--rule:#d9d4ca;--dot:#e6e2da;--serif:"Source Serif 4",Georgia,"Times New Roman",serif;--sans:"Public Sans","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 var(--serif);overflow-x:clip}
+h1,h2{font-weight:600;line-height:1.06;letter-spacing:-.01em;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--acc)}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2px solid #b8652a;outline-offset:3px}
+main{max-width:1500px;margin:0 auto;padding:0 max(4vw,16px)}
+.lead{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:12px 3vw;padding-block:clamp(20px,3vw,40px)}
+.lead h1{font-size:clamp(40px,5.2vw,68px)}
+.lead p{margin-top:22px;max-width:46ch;font-size:19px;color:var(--mute)}
+.lead .go a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:#fff;font:600 16px var(--sans);text-decoration:none}
+.lead .go a:hover{background:var(--acc)}
+.lead img{width:100%;background:radial-gradient(var(--dot) 1px,transparent 1.2px) 0 0/6px 6px}
+h2{font-size:clamp(28px,3vw,38px);padding-top:clamp(28px,4vw,56px)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px;border-top:1px solid var(--ink);border-left:1px solid var(--rule)}
+.mc{display:flex;flex-direction:column;padding:0 0 22px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);color:inherit;text-decoration:none}
+.pic{position:relative;display:block;background:radial-gradient(var(--dot) 1px,transparent 1.2px) 0 0/6px 6px}
+.pic img{width:100%;transition:opacity .35s}
+.pic .open{position:absolute;inset:0;opacity:0}
+.mc:hover .open,.mc:focus-visible .open{opacity:1}
+.mc:hover .pic img:first-child,.mc:focus-visible .pic img:first-child{opacity:0}
+.nm{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 14px;padding:14px 22px 0}
+.nm b{font-size:23px;line-height:1.2;font-weight:600}
+.nm span{font:500 14.5px/1.4 var(--sans);color:var(--mute)}
+.mc:hover b{color:var(--acc)}
+.tx{display:block;padding:6px 22px 0;font-size:16.5px;line-height:1.5;color:var(--mute)}
+.free{justify-content:flex-end;gap:10px;padding:26px 22px}
+.free b{font-size:23px;line-height:1.2;font-weight:600}.mc.free:hover b{color:inherit}
+.free p{font-size:16.5px;line-height:1.5;color:var(--mute)}
+.free a{display:inline-block;padding-block:8px;font:600 16px var(--sans)}
+.more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:22px;border-top:1px solid var(--ink)}
+.more a{display:block;padding:18px 24px 20px 0;color:inherit;text-decoration:none}
+.more span:first-child{font:600 14.5px/1.4 var(--sans);color:var(--acc)}
+.more b{display:block;font-size:21px;line-height:1.25;font-weight:600;margin-top:2px}
+.more .tx{padding:6px 0 0}
+.more a:hover b{color:var(--acc);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+footer{padding:clamp(56px,7vw,96px) 16px 28px;text-align:center;color:#666056;font:400 14px/1.8 var(--sans)}
+footer a{color:var(--acc)}
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.more{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  .lead{grid-template-columns:minmax(0,1fr)}.lead h1{font-size:clamp(38px,11vw,48px)}.lead p{font-size:18px;margin-top:16px}
+  .grid,.more{grid-template-columns:minmax(0,1fr)}.more a{padding-right:0;border-bottom:1px dotted var(--rule)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

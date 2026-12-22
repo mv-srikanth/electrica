@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anatomy of a transformer</title>
+<meta name="description" content="A single-phase transformer in 3D that comes apart as you scroll: core, clamps, every turn of both windings, mutual flux, leakage, regulation, efficiency and a section.">
+<meta name="claude:search" content="A long scroll explainer on the single-phase transformer. A 3D core-type transformer with all 300 turns drawn comes apart as you scroll, with labelled callouts, live alternating flux, an efficiency chart with a load slider and power factor choice, and a section. Appendices cover losses, the rating plate, a worked example and viva questions. In the style of an exploded-view engineering figure.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/anatomy.css">
+<link rel="stylesheet" href="css/site-header.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html" aria-label="Electrica home">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#121C25"/><circle cx="12" cy="16" r="7" fill="none" stroke="#E38A50" stroke-width="2.4"/><circle cx="20" cy="16" r="7" fill="none" stroke="#5DB1FF" stroke-width="2.4"/></svg>
+    <span class="brand-t"><span class="word">Electr<span>i</span>ca</span><span class="credit">Prepared by <b>Dr M. V. Srikanth</b>, EEE, VWU</span></span>
+  </a>
+  <nav class="sitenav" aria-label="Sections">
+    <a href="index.html" aria-current="true"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.2"/><path d="M8 2v3.8M8 10.2V14M2 8h3.8M10.2 8H14"/></svg>Machines</a>
+    <a href="substation.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 4.5 14.5M8 1.5l3.5 13M3.5 5h9M5.2 9h5.6M5.9 9l4.6 5.5M10.1 9l-4.6 5.5"/></svg>Power systems</a>
+    <a href="digital.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 11.5h3v-7h3.5v7h3.5v-7h3"/></svg>Digital</a>
+    <a href="films.html"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10"/><path d="M6.5 5.8v4.4L10.4 8z"/></svg>Films</a>
+  </nav>
+</header>
+<main class="wrap">
+ <div class="stage">
+  <div class="frame" id="frame" role="img" aria-label="A 3D single-phase transformer that comes apart into labelled parts as you scroll. Drag to turn it.">
+   <div id="msg"><svg viewBox="0 0 400 280" aria-hidden="true" fill="#fff" stroke="#1c1a17" stroke-width="1.3" stroke-linejoin="round"><path d="M100 30h200v220H100z" fill="#e9edf1"/><path d="M152 82h96v116h-96z"/><path d="M84 88h84v104H84z" fill="#f3d2b8"/><path d="M232 88h84v104h-84z" fill="#e6bba4"/><path d="M84 101h84M84 114h84M84 127h84M84 140h84M84 153h84M84 166h84M84 179h84M232 108h84M232 128h84M232 148h84M232 168h84" stroke="#96480f" stroke-width=".9"/><path d="M90 26h220v14H90zM90 240h220v14H90z" fill="#dbe6ea"/></svg>
+    <span class="mono">Winding the transformer…</span></div>
+  </div>
+ </div>
+
+ <div class="text">
+  <section class="ch" data-n="The assembled transformer">
+   <nav class="kin" aria-label="Machines"><a href="transformer.html" aria-current="page">Transformer</a><a href="distribution-transformer.html">Distribution transformer</a><a href="dc-motor.html">DC motor</a><a href="induction-motor.html">Induction motor</a><a href="alternator.html">Alternator</a></nav>
+   <h1>Anatomy of a transformer</h1>
+   <p class="drop">A transformer has no moving parts, and its two circuits are not connected. Alternating current in the <span data-part="primary">primary winding</span> makes a magnetic flux that rises and falls in a steel <span data-part="core">core</span>, and that flux induces a voltage in the <span data-part="secondary">secondary winding</span>. Change the number of turns and you change the voltage. This one is a 2 kVA, single-phase transformer that turns 230 V into 115 V, small enough to stand on a workbench.</p>
+   <div class="hint mono">↓ Scroll to take it apart</div>
+  </section>
+
+  <section class="ch" data-n="Exploded view">
+   <div class="kick mono">The whole machine</div>
+   <p>Lift off the <span data-part="clamps">clamps</span> and the <span data-part="yoke">top yoke</span> and there is very little inside: a steel <span data-part="core">core</span> and two coils of wire that never touch each other. The one that takes power from the supply is the <span data-part="primary">primary</span>. The one that feeds the load is the <span data-part="secondary">secondary</span>. All the power crosses from one to the other as a magnetic field in the core.<span class="fn"><span class="fn-pop">The closed iron core was the step that made it practical. Károly Zipernowsky, Ottó Bláthy and Miksa Déri of the Ganz works in Budapest filed their patents early in 1885.</span></span></p>
+   <ol class="jobs">
+    <li><b><i style="--c:#8d99a6"></i><span><span data-part="core">Core</span></span></b><span>Leads the magnetic flux round through both coils.</span></li>
+    <li><b><i style="--c:#c4590f"></i><span><span data-part="primary">Primary</span></span></b><span>Takes current from the supply and sets up the flux.</span></li>
+    <li><b><i style="--c:#6b2412"></i><span><span data-part="secondary">Secondary</span></span></b><span>Has a voltage induced in it by the same flux.</span></li>
+    <li><b><i style="--c:#e6d3a3"></i><span><span data-part="bobbins">Bobbins</span></span></b><span>Hold the coils and insulate them from the core.</span></li>
+    <li><b><i style="--c:#1f4a5e"></i><span><span data-part="clamps">Clamps</span></span></b><span>Squeeze the core tight and carry the feet.</span></li>
+   </ol>
+   <p>This one steps 230 V down to 115 V. Turn it round and the same machine steps 115 V up to 230 V.</p>
+  </section>
+  <section class="ch" data-n="The core">
+   <div class="kick mono">The core</div>
+   <p>The core is a stack of about 200 sheets of silicon steel, each around 0.3 mm thick and coated so that it is insulated from the next. The flux reverses 100 times a second, and in a solid block it would drive large eddy currents. Thin sheets break up their paths.</p>
+   <p>The steel is grain-oriented: it is rolled so that its crystals line up, and it carries flux most easily along the direction of rolling. So each limb and yoke is cut with the grain running along its length.</p>
+   <p>Every sheet is a U and an I, and the pairs are turned over alternately. A joint in one sheet is then covered by solid steel in the next. Without that overlap the flux would have to jump a small air gap at every corner, and the transformer would draw more current just to magnetise itself.</p>
+  </section>
+  <section class="ch" data-n="Clamps and hum">
+   <div class="kick mono">Clamps and hum</div>
+   <p>Steel <span data-part="clamps">clamps</span> grip the yokes from both sides and pull the sheets together. The bolts that pass through the core run in insulating sleeves and washers. A bare bolt would join the sheets electrically and undo the work of their coating.</p>
+   <p>Put your hand on a working transformer and you can feel it hum. Steel changes length very slightly as it is magnetised, whichever way the flux points, so the core stretches twice in every cycle: 100 times a second on a 50 Hz supply. Loose sheets make that hum much louder.</p>
+  </section>
+  <section class="ch" data-n="Primary winding">
+   <div class="kick mono">The primary winding</div>
+   <p>The primary has 200 turns, wound in four layers of 50. Across 230 V that is 1.15 V for every turn, a figure that designers call the volts per turn. It is the same for every turn that links the core, on either winding.</p>
+   <p>At full load the primary carries 8.7 A. Its enamelled wire has about 3.5 mm² of copper, and paper separates the layers, because the voltage between neighbouring layers is much higher than between neighbouring turns.</p>
+   <p>With nothing connected to the secondary, the primary still draws a small current, 0.35 A here. Nearly all of it goes to magnetise the core, and the rest supplies the core loss.<span class="fn"><span class="fn-pop">That no-load current lags the voltage by almost 90°, so its power factor is poor. The 24 W of core loss is the only power it carries: 230 V × 0.35 A × 0.3.</span></span></p>
+  </section>
+  <section class="ch" data-n="Secondary winding">
+   <div class="kick mono">The secondary winding</div>
+   <p>The secondary has 100 turns, half as many, so its voltage is half: 100 × 1.15 = 115 V. In return it carries twice the current, 17.4 A, so its wire is twice as thick in cross-section.</p>
+   <p class="eq"><i>V</i><sub>1</sub> ÷ <i>V</i><sub>2</sub> = <i>N</i><sub>1</sub> ÷ <i>N</i><sub>2</sub> = <i>I</i><sub>2</sub> ÷ <i>I</i><sub>1</sub> = 2</p>
+   <p>Here the two windings have been put on separate limbs so that you can see each of them. A practical core-type transformer puts half of each winding on both limbs, one wound over the other. That keeps them close together, so less flux escapes between them.</p>
+   <p>Both sit on <span data-part="bobbins">bobbins</span> of pressed board, which insulate them from the earthed core. The insulation is Class F, rated for 155 °C.</p>
+  </section>
+  <section class="ch" data-n="Mutual flux">
+   <div class="kick mono">How the voltage crosses over</div>
+   <p>The primary voltage drives an alternating flux round the core. It passes through every turn of both windings, and by Faraday’s law a changing flux induces a voltage in each one. The voltage is greatest when the flux is changing fastest, which is as it passes through zero. So the flux lags the voltage by a quarter of a cycle.</p>
+   <figure class="plot"><svg id="wave" role="img" aria-label="Primary voltage, secondary voltage at half the size, and core flux a quarter cycle behind, over one cycle"></svg><figcaption>One cycle of the supply. The cursor follows the figure.</figcaption></figure>
+   <p>Work out the r.m.s. value of the induced voltage and you get the equation every transformer is designed from:</p>
+   <p class="eq"><i>E</i> = 4.44 <i>f N Φ</i><sub>m</sub></p>
+   <p>It fixes the peak flux here at 5.18 mWb. In a 60 × 60 mm limb that is about 1.5 T, close to the most this steel can carry before it saturates.</p>
+  </section>
+  <section class="ch" data-n="On load">
+   <div class="kick mono">On load</div>
+   <p>The front half has been cut away. Connect a load and current flows in the secondary, in the direction that opposes the flux. The flux hardly changes, though, because the supply voltage fixes it. The primary simply draws enough extra current to cancel the effect: its ampere-turns always balance those of the secondary.</p>
+   <p>A little flux closes round one winding without reaching the other. This <span data-part="windings">leakage</span> acts like a small inductance in series and, with the resistance of the wire, makes the output voltage sag as the load grows.</p>
+   <figure class="plot"><svg id="eff" role="img" aria-label="Efficiency against load, highest at about 61 percent load"></svg></figure>
+   <label class="dial" for="load">Load <input id="load" type="range" min="0" max="125" step="1" value="100"></label>
+   <div class="pick" id="pf" role="group" aria-label="Power factor of the load"><button type="button" value="0" aria-pressed="true">Unity</button><button type="button" value="1" aria-pressed="false">0.8 lagging</button><button type="button" value="2" aria-pressed="false">0.8 leading</button></div>
+   <dl class="read" id="read"></dl>
+   <p style="margin-top:1em">Core loss is the same at any load; copper loss grows with the square of the current. Efficiency is highest where the two are equal.<span class="fn"><span class="fn-pop">A leading load can hold the voltage up instead of pulling it down, because its current through the leakage reactance partly cancels the drop. Try 0.8 leading and watch the regulation.</span></span></p>
+  </section>
+  <section class="ch" data-n="In section">
+   <div class="kick mono">Put together, in section</div>
+   <p>Cut down the middle, the transformer shows how it earns its simplicity. Count the turns on either side of a limb: 200 in thin wire, 100 in thick. The copper in the two windings is almost the same, because each has the turns it needs at the current it carries.</p>
+   <p>Nothing moves, so there is nothing to wear out. Heat is what ages it. This size sheds its 88 W of losses straight to the air. A transformer five hundred times larger cannot, and has to be built quite differently, as the <a href="distribution-transformer.html">distribution transformer</a> shows.</p>
+  </section>
+ </div>
+</main>
+
+<section class="band" id="losses" data-n="Where the power goes">
+ <div class="in">
+  <div class="kick mono">Appendix A</div>
+  <h2>Where the power goes</h2>
+  <p class="lead">At full load and unity power factor this transformer takes in 2023 W and delivers 1935 W, an efficiency of 95.65%. The two losses behave very differently. Values are for this example.</p>
+  <div class="bars">
+   <div class="bar"><p><b>Copper loss</b><br>Resistance of both windings; grows with the square of the load</p><div class="track"><i style="width:72.0%"></i><span>64 W</span></div></div>
+   <div class="bar"><p><b>Core loss</b><br>Eddy currents and hysteresis; the same from no load to full load</p><div class="track"><i style="width:27.0%"></i><span>24 W</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="rating-plate" data-n="The rating plate">
+ <div class="in">
+  <div class="kick mono">Appendix B</div>
+  <h2>The rating plate, line by line</h2>
+  <table class="tab"><thead><tr><th class="mono" scope="col">Item</th><th class="mono" scope="col">Plate</th><th class="mono" scope="col">What it tells you</th></tr></thead><tbody>
+   <tr><th scope="row">Rating</th><td class="v">2 kVA</td><td>The current it can carry at rated voltage. It is in kVA, not kW, because heating depends on current, whatever the power factor.</td></tr>
+   <tr><th scope="row">Voltage</th><td class="v">230 / 115 V</td><td>No-load voltages. The second falls slightly when the load comes on.</td></tr>
+   <tr><th scope="row">Current</th><td class="v">8.7 / 17.4 A</td><td>Full-load current in each winding.</td></tr>
+   <tr><th scope="row">Frequency</th><td class="v">50 Hz</td><td>At a lower frequency the flux would have to rise to give the same voltage, and the core would saturate.</td></tr>
+   <tr><th scope="row">Phases</th><td class="v">1, core type</td><td>One magnetic loop, with the windings round its limbs. In a shell type the core surrounds the windings.</td></tr>
+   <tr><th scope="row">Cooling</th><td class="v">AN</td><td>Air natural: cooled by the air around it, with no fan.</td></tr>
+   <tr><th scope="row">Insulation</th><td class="v">Class F</td><td>Rated for 155 °C at the hottest point.</td></tr>
+  </tbody></table>
+ </div>
+</section>
+
+<section class="band" id="worked-example" data-n="Worked example">
+ <div class="in">
+  <div class="kick mono">Appendix C</div>
+  <h2>From volts to core size, worked through</h2>
+  <p class="lead">Losses are those in Appendix A.</p>
+  <ol class="steps">
+   <li><span>Turns ratio</span><span><i>N</i><sub>1</sub> ÷ <i>N</i><sub>2</sub> = 200 ÷ 100</span><b>2</b></li>
+   <li><span>Volts per turn</span><span>230 ÷ 200</span><b>1.15 V</b></li>
+   <li><span>Peak flux</span><span><i>E</i> ÷ (4.44 <i>f N</i>) = 230 ÷ (4.44 × 50 × 200)</span><b>5.18 mWb</b></li>
+   <li><span>Steel area</span><span>60 × 60 mm × 0.95 (stacking)</span><b>34.2 cm²</b></li>
+   <li><span>Peak flux density</span><span>5.18 mWb ÷ 34.2 cm²</span><b>1.51 T</b></li>
+   <li><span>Full-load currents</span><span>2000 ÷ 230 and 2000 ÷ 115</span><b>8.7, 17.4 A</b></li>
+   <li><span>Load for best efficiency</span><span>√(core loss ÷ full-load copper loss) = √(24 ÷ 64)</span><b>61 %</b></li>
+   <li><span>Efficiency at full load, unity p.f.</span><span>1935 ÷ (1935 + 24 + 64)</span><b>95.65 %</b></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" id="viva" data-n="Viva questions">
+ <div class="in">
+  <div class="kick mono">Appendix D</div>
+  <h2>Six viva questions</h2>
+  <div class="viva">
+   <details><summary>Why does a transformer not work on DC?</summary><p>A steady current gives a steady flux, and a steady flux induces no voltage. With no back EMF to limit it, only the small winding resistance would hold the current back, and the primary would burn out.</p></details>
+   <details><summary>Why is a transformer rated in kVA and not kW?</summary><p>Core loss depends on voltage and copper loss on current. Neither depends on the power factor of the load, so the safe limit is set by volts times amperes.</p></details>
+   <details><summary>Why does the flux stay nearly constant from no load to full load?</summary><p>The supply voltage must be balanced by the induced EMF, and that fixes the peak flux. When the secondary draws current, the primary current rises until their ampere-turns balance.</p></details>
+   <details><summary>When is the efficiency highest?</summary><p>When the copper loss equals the core loss. Here that happens at 61% of full load.</p></details>
+   <details><summary>What do the open-circuit and short-circuit tests measure?</summary><p>The open-circuit test, at rated voltage, gives the core loss. The short-circuit test, at rated current and a low voltage, gives the full-load copper loss and the leakage impedance.</p></details>
+   <details><summary>Why are the joints in the core overlapped?</summary><p>A butt joint would leave a small air gap across the whole core. Overlapping lets the flux step into the next sheet, so less magnetising current is needed.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="next" aria-label="Next machine">
+ <a href="distribution-transformer.html"><span class="mono">Next machine</span><b>Distribution transformer</b><span>1 MVA · 11 kV / 433 V</span><img src="media/machines/distribution-transformer.webp" alt="" loading="lazy" width="640" height="560"></a>
+</section>
+
+<nav aria-label="Sections on this page"><ol class="toc" id="toc"></ol></nav>
+<footer>
+ <p>Prepared by Dr M. V. Srikanth, EEE, VWU</p>
+ <p><a href="index.html">Machines</a> · <a href="substation.html">Power systems</a> · <a href="digital.html">Digital</a> · <a href="films.html">Films</a></p>
+ <p>Page style after “Anatomy of a watch” by Anthony Morris &amp; Claude</p>
+</footer>
+
+<!-- 3D library, kept in this folder so the page also works offline -->
+<script src="js/vendor/three.min.js"></script>
+<script src="js/vendor/lines/LineSegmentsGeometry.js"></script>
+<script src="js/vendor/lines/LineGeometry.js"></script>
+<script src="js/vendor/lines/LineMaterial.js"></script>
+<script src="js/vendor/lines/LineSegments2.js"></script>
+<script src="js/vendor/lines/Line2.js"></script>
+<!-- the scroll figure and shared parts, then this machine -->
+<script src="js/anatomy/shapes.js"></script>
+<script src="js/anatomy/stage.js"></script>
+<script src="js/anatomy/kit.js"></script>
+<script src="js/anatomy/transformer.js"></script>
+</body>
+</html>

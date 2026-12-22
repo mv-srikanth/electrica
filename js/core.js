@@ -27,7 +27,7 @@ window.Electrica = (function () {
       return;
     }
     if (!defs.length) {
-      statusEl.textContent = 'No machines are registered. Add machine script lines to index.html.';
+      statusEl.textContent = 'No machines are registered. Add machine script lines to explorer.html.';
       return;
     }
 

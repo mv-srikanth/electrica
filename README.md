@@ -6,24 +6,33 @@ Interactive teaching pages for electrical engineering, grouped in three modules:
 
 | Module | Page | What it covers |
 | --- | --- | --- |
-| Machines | `index.html` | 3D machines you can take apart: series and parallel magnetic circuits, single-phase transformer, 1 MVA distribution transformer, DC shunt motor, induction motor, alternator |
+| Machines | `index.html` | The home page: five machines, each with its own page |
+| | `transformer.html` | Single-phase transformer, 2 kVA: core, windings, flux, regulation and efficiency |
+| | `distribution-transformer.html` | 1 MVA, 11 kV / 433 V: three-limb core, Dyn11, tap changer, oil cooling, Buchholz relay |
+| | `dc-motor.html` | DC shunt motor, 1.5 kW: armature winding, commutator, torque, back EMF and speed |
+| | `induction-motor.html` | Squirrel-cage motor, 3.7 kW: rotating field, cage, slip and torque |
+| | `alternator.html` | Salient-pole alternator, 50 kVA: rotor field, slip rings, frequency, excitation and AVR |
+| | `explorer.html` | The free 3D explorer: the same five machines with cutaway, exploded, walkthrough and flux views |
 | Power systems | `substation.html` | A working 110 / 22 kV zone substation in 3D, with a live single-line diagram, switching, power flow, a guided tour and exercises |
 | Power systems | `hydro.html` | A 3 × 40 MW hydro power plant in 3D: the water's path from reservoir to tailrace, the surge tank, a cutaway powerhouse with Francis turbines, and live head, flow and power as you operate it |
 | Digital | `digital.html` | Digital electronics, Module 1: number systems worked step by step from the student's own numbers |
 | Films | `films.html` | Short animated films. Film 01: Prim & Sec, the two windings of a transformer, talk through how it works |
 
 The site is plain HTML, CSS and JavaScript. There is no build step and nothing to install.
-The three pages link to each other through the bar at the top right, beside the theme switch.
+The pages link to each other through the bar at the top.
 
 ## What is in this folder
 
 ```
-index.html                     Machines page; lists the machine files in the order they appear
+index.html                     home page: the list of machines
+transformer.html  distribution-transformer.html  dc-motor.html  induction-motor.html  alternator.html
+                               one page per machine: a 3D figure that comes apart as the reader scrolls
+explorer.html                  the free 3D explorer; lists the machine files in js/machines/ in order
 substation.html                Power systems page (zone substation)
 hydro.html                     Power systems page (hydro power plant)
 digital.html                   Digital electronics page; lists the topic files in order
 films.html                     Films page; plays the video in media/
-media/                         the film (prim-sec-transformer-talk.mp4) and its poster picture
+media/                         the film (prim-sec-transformer-talk.mp4), its poster, and machines/ (pictures for the home page)
 favicon.svg                    browser-tab icon
 README.md                      this file
 
@@ -34,13 +43,21 @@ css/hydro.css                  extra layout for the hydro page, and the colours 
 css/digital.css                layout for the Digital page, and the colours of its drawings
 css/fresh.css                  the fresh look, loaded last on every page: colours, the accent, rounded cards, larger buttons
 css/films.css                  layout for the Films page
+css/sheet.css                  the drawing-sheet look, loaded last on the explorer, power-systems, digital and films pages
+css/site-header.css            the header every page shares
+css/home.css                   the home page
+css/anatomy.css                the five machine pages
 
 js/site.js                     the theme switch in the header (Auto, Light, Dark), shared by all pages
 js/ux.js                       icons on the view buttons, zoom and reset buttons on each 3D figure, the how-to-move chip
-js/core.js                     the 3D viewer and page logic for Machines (normally left alone)
-js/machines/                   one file per machine
-    magnetic-circuit-series.js
-    magnetic-circuit-parallel.js
+js/anatomy/                    the five machine pages
+    shapes.js                  geometry helpers (extrude, turn, tube, bolt)
+    stage.js                   the scroll figure: camera, layers, labels, section cut (normally left alone)
+    kit.js                     shared materials, bearings, stator winding, and the charts used in the text
+    transformer.js  distribution-transformer.js  dc-motor.js  induction-motor.js  alternator.js
+
+js/core.js                     the viewer behind explorer.html (normally left alone)
+js/machines/                   one file per machine in the explorer
     transformer.js
     distribution-transformer.js
     dc-motor.js
@@ -84,7 +101,7 @@ works without internet, which is handy in a lab. With internet it also loads the
 without, it falls back to the computer's own fonts.
 
 Direct links work too:
-`index.html#induction-motor`, `digital.html#complements`, `digital.html#codes`.
+`induction-motor.html#slip-and-torque`, `digital.html#complements`, `digital.html#codes`.
 
 ## Put it online
 
@@ -121,14 +138,19 @@ Files with the same name are replaced and new files are added. Files that are no
 are not removed by an upload; they do no harm, and you can delete them on GitHub if you like
 (for example the old `js/substation/` folder, now `js/power-systems/substation/`).
 
-## Add a machine
+Links from the earlier site such as `index.html#induction-motor` still work: they go to the new page.
 
-1. Copy `js/machines/_template.js` and rename it, for example `js/machines/stepper-motor.js`.
-2. Change its `id` to match the file name, then build the parts as the comments explain.
-3. In `index.html`, add a line above `<script>Electrica.start();</script>`:
-   `<script src="js/machines/stepper-motor.js"></script>`
-4. Open `index.html` and click the new machine. If something is wrong the viewer says which
-   file to check (more detail in the browser console, F12).
+## Change or add a machine page
+
+- **Words:** edit the machine's `.html` file. Each chapter is a `<section class="ch">`. A word written as
+  `<span data-part="fan">fan</span>` lights up that part of the figure.
+- **Figure:** the machine's file in `js/anatomy/` builds the parts, then lists one *state* per chapter, in page
+  order: what is in focus, where the camera sits and which labels show. `stage.js` explains the options at the top.
+- **New machine:** copy the machine page and script nearest to it, change the parts and states, and add a card
+  to `index.html`.
+
+To add a machine to the free explorer, copy `js/machines/_template.js`, change its `id`, and add its script line to
+`explorer.html` above `<script>Electrica.start();</script>`.
 
 ## Add a Digital topic
 
@@ -173,20 +195,14 @@ heading of each page moves between them; add a link there for any new model.
 
 ## Look and themes
 
-The pages follow the figure style of the Anatomy skill (github.com/wheresryan22/anatomy):
+The site is drawn like an engineering sheet: white dotted paper, black ink, serif headings and plain bold labels.
+The machine pages follow the style of “Anatomy of a watch” by Anthony Morris & Claude. Colour is used where it means
+something: red, yellow and blue for the three phases, teal for flux, hatching for cut metal.
 
-- Neutral paper tones, and square cards with a thin frame.
-- Each figure has small labels in its corners: **Fig n** at top left, the title at top right, how to
-  use it at bottom left, and a live readout at bottom right (for example `Exploded · 85% apart`,
-  `6 / 6 customers supplied · 43.6 MW`, `Step 03 / 06`).
-- Colour only where colour means something: phases, flux, live and dead circuits, the 1s in a number.
-- The Machines viewer uses an isometric camera, raised 30 degrees, so parallel edges stay parallel
-  as in a technical drawing. Drag still turns the machine and scrolling still zooms.
-
-The button at the top right of every page switches the colour theme: **Auto** follows the computer's
+The machine pages and the home page are always on white paper. On the other pages the round button at the top right switches the colour theme: **Auto** follows the computer's
 light or dark setting, **Light** and **Dark** override it. The browser remembers the choice.
 Light usually reads better on a classroom projector.
 
 Colours are set once as variables (`--ink`, `--panel`, `--line` and so on) at the top of
-`css/base.css`, with the dark values just below. Page files add their own colours there too
+`css/sheet.css`, with the dark values just below. Page files add their own colours there too
 (`--copper`, `--flux`, `--live110` and so on).

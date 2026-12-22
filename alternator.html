@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anatomy of an alternator</title>
+<meta name="description" content="A salient-pole alternator in 3D that comes apart as you scroll: stator, three-phase winding, rotor poles and field, slip rings, how the voltage is made, excitation, AVR and a quarter section.">
+<meta name="claude:search" content="A long scroll explainer on the salient-pole alternator, or synchronous generator. A 3D four-pole machine comes apart as you scroll, with labelled callouts, a live slice showing the rotating field and the voltage in every slot, a speed slider, and a phasor diagram with load, power factor and field controls. Appendices cover losses, the rating plate, a worked example and viva questions. In the style of an exploded-view engineering figure.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/anatomy.css">
+<link rel="stylesheet" href="css/site-header.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html" aria-label="Electrica home">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#121C25"/><circle cx="12" cy="16" r="7" fill="none" stroke="#E38A50" stroke-width="2.4"/><circle cx="20" cy="16" r="7" fill="none" stroke="#5DB1FF" stroke-width="2.4"/></svg>
+    <span class="brand-t"><span class="word">Electr<span>i</span>ca</span><span class="credit">Prepared by <b>Dr M. V. Srikanth</b>, EEE, VWU</span></span>
+  </a>
+  <nav class="sitenav" aria-label="Sections">
+    <a href="index.html" aria-current="true"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.2"/><path d="M8 2v3.8M8 10.2V14M2 8h3.8M10.2 8H14"/></svg>Machines</a>
+    <a href="substation.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 4.5 14.5M8 1.5l3.5 13M3.5 5h9M5.2 9h5.6M5.9 9l4.6 5.5M10.1 9l-4.6 5.5"/></svg>Power systems</a>
+    <a href="digital.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 11.5h3v-7h3.5v7h3.5v-7h3"/></svg>Digital</a>
+    <a href="films.html"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10"/><path d="M6.5 5.8v4.4L10.4 8z"/></svg>Films</a>
+  </nav>
+</header>
+<main class="wrap">
+ <div class="stage">
+  <div class="frame" id="frame" role="img" aria-label="A 3D alternator that comes apart into labelled parts as you scroll. Drag to turn it.">
+   <div id="msg"><svg viewBox="0 0 400 280" aria-hidden="true" fill="#fff" stroke="#1c1a17" stroke-width="1.3" stroke-linejoin="round"><path d="M112 222h46v20h-58zM242 222h46l12 20h-58z" fill="#dbe6ea"/><rect x="92" y="76" width="216" height="150" fill="#dbe6ea"/><path d="M142 32h116v44H142z" fill="#dbe6ea"/><path d="M92 84H76v134h16zM308 84h16v134h-16z"/><path d="M76 116H46v70h30zM324 140h48v24h-48z" fill="#f4f1ea"/><circle cx="200" cy="151" r="56"/><path d="M184 100h32v102h-32zM149 135h102v32H149z" fill="#f3d2b8"/></svg>
+    <span class="mono">Assembling the alternator…</span></div>
+  </div>
+ </div>
+
+ <div class="text">
+  <section class="ch" data-n="The assembled alternator">
+   <nav class="kin" aria-label="Machines"><a href="transformer.html">Transformer</a><a href="distribution-transformer.html">Distribution transformer</a><a href="dc-motor.html">DC motor</a><a href="induction-motor.html">Induction motor</a><a href="alternator.html" aria-current="page">Alternator</a></nav>
+   <h1>Anatomy of an alternator</h1>
+   <p class="drop">An alternator turns motion into electricity. Something drives the <span data-part="shaft">shaft</span>: a turbine, a waterwheel or, for this one, a diesel engine. <span data-part="poles">Magnets on the rotor</span> sweep past <span data-part="winding">coils in the stator</span>, and three alternating voltages appear at the terminals. This is a 50 kVA, 415 V, four-pole machine, the kind that stands behind a hospital or a college and starts when the mains fail.</p>
+   <div class="hint mono">↓ Scroll to take it apart</div>
+  </section>
+
+  <section class="ch" data-n="Exploded view">
+   <div class="kick mono">The whole machine</div>
+   <p>Almost all the world’s electricity from coal, gas, nuclear and water comes from machines that work like this one. A magnet turns inside three sets of coils. In a big power station the principle is the same; only the size and the driver change.</p>
+   <ol class="jobs">
+    <li><b><i style="--c:#c4590f"></i><span><span data-part="field">Rotor field</span></span></b><span>Direct current makes four strong magnetic poles.</span></li>
+    <li><b><i style="--c:linear-gradient(90deg,#b3261e 33%,#e0a100 33% 67%,#2456a6 67%)"></i><span><span data-part="winding">Armature</span></span></b><span>Fixed coils in which the voltage is induced.</span></li>
+    <li><b><i style="--c:#d3d8dc"></i><span><span data-part="core">Stator core</span></span></b><span>Carries the flux round behind the coils.</span></li>
+    <li><b><i style="--c:#e0b160"></i><span><span data-part="rings">Slip rings</span></span></b><span>Pass direct current into the turning rotor.</span></li>
+    <li><b><i style="--c:#2f8a4e"></i><span><span data-part="avr">Regulator</span></span></b><span>Adjusts that current to hold the voltage steady.</span></li>
+   </ol>
+   <p>Notice what is missing: a commutator. The heavy output current comes from coils that stand still, so it is taken straight to <span data-part="tbox">terminals</span> and needs no brushes. Only the small field current has to reach the rotor.</p>
+  </section>
+  <section class="ch" data-n="Frame and terminals">
+   <div class="kick mono">Frame and terminal box</div>
+   <p>The <span data-part="frame">frame</span> holds the stator and takes the reaction to its torque. At full load the engine pushes on the <span data-part="shaft">shaft</span> with 283 N·m, and the stator pushes back just as hard, so the feet must be bolted down firmly.</p>
+   <p>Four <span data-part="tbox">terminals</span> bring out the three phases and the neutral. The windings are joined in star, so each gives 415 ÷ √3 = 240 V, and the set can feed three-phase motors and single-phase lamps at the same time.</p>
+   <p>The green unit is the <span data-part="avr">automatic voltage regulator</span>, or AVR. It measures the output voltage and adjusts the field current many times a second.</p>
+  </section>
+  <section class="ch" data-n="Stator core">
+   <div class="kick mono">The stator core</div>
+   <p>The <span data-part="core">core</span> is a stack of thin, insulated steel sheets with 36 slots. As the rotor turns, the flux in every tooth rises, falls and reverses 50 times a second, so it must be laminated to keep eddy currents small.</p>
+   <p>The <span data-part="poles">rotor poles</span> carry a steady flux and hardly need it. In a DC machine it is the other way round: there the turning part is laminated and the outer frame is solid.</p>
+  </section>
+  <section class="ch" data-n="Armature winding">
+   <div class="kick mono">The armature winding</div>
+   <p>This is where the voltage is made. Three windings, <span data-part="phR">R</span>, <span data-part="phY">Y</span> and <span data-part="phB">B</span>, are set 120 electrical degrees apart. With four poles, one full electrical cycle takes half a turn, so that is 60° around the bore.</p>
+   <p>Each phase has 54 turns in series, in 3 slots per pole. Spreading them over three slots costs about 4% of the voltage, because the three coil sides do not peak at quite the same moment. In return the waveform is much closer to a sine wave.</p>
+   <p>It looks just like the stator of an induction motor, and it is. Drive an induction motor’s stator with a magnet and it becomes an alternator.</p>
+  </section>
+  <section class="ch" data-n="Rotor and field">
+   <div class="kick mono">The rotor and its field</div>
+   <p>Four <span data-part="poles">poles</span> stand out from the hub, which is why this is called a salient-pole rotor. A <span data-part="field">coil</span> on each carries direct current, and neighbouring coils are wound opposite ways, so the poles are alternately north and south.</p>
+   <p>The pole shoes are curved a little more tightly than the bore. The gap is smallest at the centre of each pole and widens towards the tips, which shapes the flux into something like a sine wave.</p>
+   <p>Copper <span data-part="damper">damper bars</span> run through the shoes and are joined at the ends. When the speed is steady they carry nothing. If the rotor starts to swing after a sudden change of load, currents flow in them and calm it.<span class="fn"><span class="fn-pop">Very fast machines are built differently. A steam turbine turns at 3000 rpm, and at that speed projecting poles on a large rotor could not hold together. Its field coils lie in slots cut into a smooth solid cylinder.</span></span></p>
+  </section>
+  <section class="ch" data-n="Slip rings and brushes">
+   <div class="kick mono">Slip rings and brushes</div>
+   <p>Two brass <span data-part="rings">rings</span> are fixed to the shaft on an insulating sleeve and joined to the two ends of the field winding. Carbon <span data-part="brushes">brushes</span> rest on them and feed in the field current: 2 A with no load, about 5 A at full load.</p>
+   <p>Each ring is continuous, so nothing is switched or reversed. That is the difference between slip rings and a commutator. With little current and no switching, they spark hardly at all.</p>
+   <p>Many modern machines do without them. A small second alternator on the same shaft makes the field current, and diodes that turn with the rotor convert it to DC. That is called brushless excitation.</p>
+  </section>
+  <section class="ch" data-n="Making the voltage">
+   <div class="kick mono">How the voltage is made</div>
+   <p>A thin slice, seen from the driven end. The poles turn and the conductors stand still. As a north pole sweeps past a conductor, a voltage is induced in one direction, marked by a dot. A south pole gives the opposite, a cross.</p>
+   <figure class="plot"><svg id="wave" role="img" aria-label="The three phase voltages over one cycle, 120 degrees apart, with a cursor that follows the figure"></svg><figcaption>The three phase voltages. The cursor follows the figure.</figcaption></figure>
+   <p>Every pair of poles that passes makes one cycle, so speed and frequency are locked together:</p>
+   <p class="eq"><i>f</i> = <i>P n</i> ÷ 120 = 4 × 1500 ÷ 120 = 50 Hz</p>
+   <label class="dial" for="rpm">Speed <input id="rpm" type="range" min="1200" max="1800" step="10" value="1500"></label>
+   <dl class="read" id="read1"></dl>
+  </section>
+  <section class="ch" data-n="Load and excitation">
+   <div class="kick mono">Holding the voltage on load</div>
+   <p>When current flows, the <span data-part="winding">armature</span> makes a magnetic field of its own that disturbs the rotor’s. Its effect, together with leakage, can be treated as a reactance in series with each phase, the synchronous reactance <i>X</i><sub>s</sub>. The terminal voltage is what remains of the induced voltage <i>E</i> after the drop in it.</p>
+   <figure class="plot"><svg id="phasor" role="img" aria-label="Phasor diagram of terminal voltage, current, reactance drop and induced voltage for one phase"></svg></figure>
+   <label class="dial" for="load">Load <input id="load" type="range" min="0" max="110" step="1" value="100"></label>
+   <label class="dial" for="fld">Field <input id="fld" type="range" min="10" max="70" step="0.5" value="52"></label>
+   <div class="pick" id="avr" role="group" aria-label="Field control"><button type="button" value="1" aria-pressed="true">AVR on</button><button type="button" value="0" aria-pressed="false">Set by hand</button></div>
+   <div class="pick" id="pf" role="group" aria-label="Power factor of the load"><button type="button" value="0" aria-pressed="false">Unity</button><button type="button" value="1" aria-pressed="true">0.8 lagging</button><button type="button" value="2" aria-pressed="false">0.8 leading</button></div>
+   <dl class="read" id="read"></dl>
+   <p style="margin-top:1em">Switch to “Set by hand”, take the load off, and see how far the voltage climbs. The AVR exists to stop that.<span class="fn"><span class="fn-pop">The diagram uses one phase with X<sub>s</sub> = 3.0 Ω and neglects the winding resistance. It keeps X<sub>s</sub> constant, so with the field set by hand it shows more over-voltage than a real machine would give, because its iron saturates. A real salient-pole machine is described more exactly by two reactances, one along the poles and one between them.</span></span></p>
+  </section>
+  <section class="ch" data-n="Shields, fan and bearings">
+   <div class="kick mono">End shields, fan and bearings</div>
+   <p>The <span data-part="shields">end shields</span> carry the <span data-part="bearings">bearings</span> and keep the rotor central. Air enters through their openings, and the <span data-part="fan">fan</span> at the engine end drives it over the end windings and out through the slots in the <span data-part="frame">frame</span>.</p>
+   <p>Cooling sets the rating. About 4.4 kW of heat is released inside this machine at full load. The limit in amperes comes from the temperature the insulation can stand, which is why an alternator is rated in kVA: a poor power factor means more current, and more heat, for the same useful power.</p>
+  </section>
+  <section class="ch" data-n="In section">
+   <div class="kick mono">Put together, in section</div>
+   <p>Follow the energy through. The engine turns the <span data-part="shaft">shaft</span>. A little direct current enters by the <span data-part="rings">slip rings</span> and makes the <span data-part="poles">poles</span> magnetic. They sweep past the <span data-part="winding">stator winding</span>, and electrical power leaves by the <span data-part="tbox">terminals</span>.</p>
+   <p>Put a load on and the shaft becomes harder to turn, because the current in the stator pulls back on the poles. The engine feels every lamp that is switched on. Its governor opens the throttle to keep the speed, and so the frequency, where it should be.</p>
+  </section>
+ </div>
+</main>
+
+<section class="band" id="losses" data-n="Where the power goes">
+ <div class="in">
+  <div class="kick mono">Appendix A</div>
+  <h2>Where the power goes</h2>
+  <p class="lead">At 50 kVA and 0.8 power factor the alternator delivers 40 kW and needs 44.4 kW to drive it, counting its field supply: an efficiency of 90%. Values are for this example machine.</p>
+  <div class="bars">
+   <div class="bar"><p><b>Stator copper</b><br>3<i>I</i>²<i>R</i> with 0.10 Ω a phase</p><div class="track"><i style="width:72.0%"></i><span>1,452 W</span></div></div>
+   <div class="bar"><p><b>Core</b><br>Eddy currents and hysteresis in the stator steel</p><div class="track"><i style="width:47.1%"></i><span>950 W</span></div></div>
+   <div class="bar"><p><b>Friction and windage</b><br>Bearings, brushes and the fan</p><div class="track"><i style="width:44.6%"></i><span>900 W</span></div></div>
+   <div class="bar"><p><b>Field copper</b><br>5.2 A through a 30 Ω winding</p><div class="track"><i style="width:40.2%"></i><span>811 W</span></div></div>
+   <div class="bar"><p><b>Stray</b><br>Extra losses caused by the load current</p><div class="track"><i style="width:14.9%"></i><span>300 W</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="rating-plate" data-n="The rating plate">
+ <div class="in">
+  <div class="kick mono">Appendix B</div>
+  <h2>The rating plate, line by line</h2>
+  <table class="tab"><thead><tr><th class="mono" scope="col">Item</th><th class="mono" scope="col">Plate</th><th class="mono" scope="col">What it tells you</th></tr></thead><tbody>
+   <tr><th scope="row">Rating</th><td class="v">50 kVA</td><td>Set by the current the windings can carry at rated voltage.</td></tr>
+   <tr><th scope="row">Power factor</th><td class="v">0.8 lagging</td><td>At this power factor it can supply 50 × 0.8 = 40 kW and still have enough field current.</td></tr>
+   <tr><th scope="row">Voltage</th><td class="v">415 V, star</td><td>Between lines; 240 V from each line to neutral.</td></tr>
+   <tr><th scope="row">Current</th><td class="v">69.6 A</td><td>Full-load line current.</td></tr>
+   <tr><th scope="row">Speed</th><td class="v">1500 rpm</td><td>Must be held exactly, because it fixes the frequency.</td></tr>
+   <tr><th scope="row">Frequency</th><td class="v">50 Hz</td><td>Four poles at 1500 rpm.</td></tr>
+   <tr><th scope="row">Excitation</th><td class="v">DC by slip rings</td><td>About 5 A at full load, controlled by the AVR.</td></tr>
+  </tbody></table>
+ </div>
+</section>
+
+<section class="band" id="worked-example" data-n="Worked example">
+ <div class="in">
+  <div class="kick mono">Appendix C</div>
+  <h2>Full load, worked through</h2>
+  <p class="lead">50 kVA at 0.8 power factor lagging; synchronous reactance 3.0 Ω a phase, resistance neglected.</p>
+  <ol class="steps">
+   <li><span>Phase voltage</span><span>415 ÷ √3</span><b>239.6 V</b></li>
+   <li><span>Line current</span><span>50 000 ÷ (√3 × 415)</span><b>69.6 A</b></li>
+   <li><span>Reactance drop</span><span><i>I X</i><sub>s</sub> = 69.6 × 3.0</span><b>208.7 V</b></li>
+   <li><span>Induced voltage</span><span>√[(<i>V</i> cos φ)² + (<i>V</i> sin φ + <i>I X</i><sub>s</sub>)²] = √(191.7² + 352.4²)</span><b>401 V</b></li>
+   <li><span>Voltage regulation</span><span>(401 − 239.6) ÷ 239.6</span><b>67 %</b></li>
+   <li><span>Load angle</span><span>tan<sup>−1</sup>(352.4 ÷ 191.7) − 36.9°</span><b>24.6°</b></li>
+   <li><span>Flux per pole</span><span><i>E</i> ÷ (4.44 <i>f N k</i><sub>w</sub>) = 240 ÷ (4.44 × 50 × 54 × 0.96)</span><b>20.9 mWb</b></li>
+   <li><span>Power needed</span><span>40 kW + 4.4 kW of losses</span><b>44.4 kW</b></li>
+   <li><span>Torque</span><span>44 400 ÷ (2π × 25)</span><b>283 N·m</b></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" id="viva" data-n="Viva questions">
+ <div class="in">
+  <div class="kick mono">Appendix D</div>
+  <h2>Six viva questions</h2>
+  <div class="viva">
+   <details><summary>Why is the armature on the stator and the field on the rotor?</summary><p>The armature carries the large current at high voltage. If it stands still, that current needs no sliding contacts and the coils are easier to insulate. Only the small field current goes through slip rings.</p></details>
+   <details><summary>Why can the frequency not be adjusted with the field current?</summary><p>Frequency depends only on the speed and the number of poles. The field current changes the voltage.</p></details>
+   <details><summary>Why is the regulation of an alternator so much worse than a transformer’s?</summary><p>Its synchronous reactance is large, because the armature current acts directly on the main field. Here the drop in it is nearly as big as the phase voltage.</p></details>
+   <details><summary>Why does a leading load raise the terminal voltage?</summary><p>A leading current magnetises in the same direction as the field, so it strengthens the flux. The induced voltage needed falls below the terminal voltage.</p></details>
+   <details><summary>What must match before an alternator is connected to a live supply?</summary><p>Voltage, frequency, phase angle and phase sequence.</p></details>
+   <details><summary>What are damper bars for?</summary><p>They damp the swinging of the rotor after a disturbance. They also let a synchronous motor start as an induction motor.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="next" aria-label="Next machine">
+ <a href="transformer.html"><span class="mono">Next machine</span><b>Single-phase transformer</b><span>2 kVA · 230 / 115 V</span><img src="media/machines/transformer.webp" alt="" loading="lazy" width="640" height="560"></a>
+</section>
+
+<nav aria-label="Sections on this page"><ol class="toc" id="toc"></ol></nav>
+<footer>
+ <p>Prepared by Dr M. V. Srikanth, EEE, VWU</p>
+ <p><a href="index.html">Machines</a> · <a href="substation.html">Power systems</a> · <a href="digital.html">Digital</a> · <a href="films.html">Films</a></p>
+ <p>Page style after “Anatomy of a watch” by Anthony Morris &amp; Claude</p>
+</footer>
+
+<!-- 3D library, kept in this folder so the page also works offline -->
+<script src="js/vendor/three.min.js"></script>
+<script src="js/vendor/lines/LineSegmentsGeometry.js"></script>
+<script src="js/vendor/lines/LineGeometry.js"></script>
+<script src="js/vendor/lines/LineMaterial.js"></script>
+<script src="js/vendor/lines/LineSegments2.js"></script>
+<script src="js/vendor/lines/Line2.js"></script>
+<!-- the scroll figure and shared parts, then this machine -->
+<script src="js/anatomy/shapes.js"></script>
+<script src="js/anatomy/stage.js"></script>
+<script src="js/anatomy/kit.js"></script>
+<script src="js/anatomy/alternator.js"></script>
+</body>
+</html>

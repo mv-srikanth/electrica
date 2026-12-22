@@ -5,8 +5,9 @@
 
      Anatomy.start({ build(K) { ...; return { states, parts, tick, hud } } })
 
-   Layers      K.layer(name, { ex, spin, mod, cut, hidden })   one named part of the machine
+   Layers      K.layer(name, { ex, mod, cut, hidden, top })   one named part; top draws it over everything else
    Solids      K.add(layer, geometry, material, { th, line })  th = angle that draws an ink edge
+   Options     def.turn  how the model stands (0 = as built)   def.cut  planes of the section   def.far  its reach
    States      { e, F, B, pos, az, el, H, at, k, mod, lab }
                  e   0 assembled … 1 exploded        F   parts in focus (others fade to a ghost)
                  B   opacity of other parts          pos offsets that replace the exploded ones
@@ -104,7 +105,9 @@ window.Anatomy = window.Anatomy || {};
     scene.add(sun, sun.target);
 
     /* ---- section cut: a quarter of the casing is clipped away; cut faces get drawing-office hatching ---- */
-    const PL = [new T.Plane(new T.Vector3(0, -1, 0), 99), new T.Plane(new T.Vector3(0, 0, -1), 99)];
+    /* def.cut lists what is removed: [direction, distance]; a point goes when it is past every one of them */
+    const CUTS = def.cut || [[[0, 1, 0], 0], [[0, 0, 1], 0]], FAR = def.far || 26;
+    const PL = CUTS.map(([d]) => new T.Plane(new T.Vector3(-d[0], -d[1], -d[2]), 99));
     const CUT = { on: { value: 0 }, dpr: { value: R.getPixelRatio() } };
     function sectioned(m, L) {
       const u = L.userData, dir = u.hatch < 0 ? '-' : '+';
@@ -118,7 +121,7 @@ window.Anatomy = window.Anatomy || {};
     }
 
     /* ---- layers ---- */
-    const outer = new T.Group(); outer.rotation.y = Math.PI / 2; scene.add(outer); /* the shaft (local z) runs along world x */
+    const outer = new T.Group(); outer.rotation.y = def.turn == null ? Math.PI / 2 : def.turn; scene.add(outer); /* normally the shaft (local z) runs along world x */
     const LY = {}, LAYERS = [], LMATS = [], MATS = {};
     const lineMat = (o) => { const m = new T.LineMaterial(Object.assign({ color: lin(INK), linewidth: 1, transparent: true, toneMapped: false }, o)); LMATS.push(m); return m; };
     const K = {
@@ -126,21 +129,21 @@ window.Anatomy = window.Anatomy || {};
       layer(name, o) {
         o = o || {};
         const g = new T.Group(), body = new T.Group(); g.add(body);
-        const u = g.userData = { name, ex: o.ex || [0, 0, 0], mod: o.mod || 'main', hidden: !!o.hidden, cut: !!o.cut, cutCol: o.cutCol, cutInk: o.cutInk, hatch: o.hatch || 1, body, mats: {}, extra: [], meshes: [], op: -1 };
+        const u = g.userData = { name, ex: o.ex || [0, 0, 0], top: !!o.top, mod: o.mod || 'main', hidden: !!o.hidden, cut: !!o.cut, cutCol: o.cutCol, cutInk: o.cutInk, hatch: o.hatch || 1, body, mats: {}, extra: [], meshes: [], op: -1 };
         u.lm = lineMat({ linewidth: o.lw || 1.05 });
         if (u.cut) { u.lm.clippingPlanes = PL; u.lm.clipIntersection = true; }
         outer.add(g); LY[name] = g; LAYERS.push(g); return g;
       },
       mat(L, k) {
         const c = L.userData.mats; if (c[k]) return c[k];
-        const m = MATS[k](); m.userData.base = m.opacity; m.userData.glassy = m.transparent; m.polygonOffset = true; m.polygonOffsetFactor = 1; m.polygonOffsetUnits = 1;
+        const m = MATS[k](); if (L.userData.top) { m.depthTest = false; m.transparent = true; } m.userData.base = m.opacity; m.userData.glassy = m.transparent; m.polygonOffset = true; m.polygonOffsetFactor = 1; m.polygonOffsetUnits = 1;
         if (L.userData.cut) sectioned(m, L);
         return (c[k] = m);
       },
       add(L, geo, mat, o) {
         o = o || {};
         const m = new T.Mesh(geo, Array.isArray(mat) ? mat.map((k) => K.mat(L, k)) : K.mat(L, mat));
-        m.castShadow = o.shadow !== false; m.receiveShadow = true; (o.to || L.userData.body).add(m); L.userData.meshes.push(m);
+        m.castShadow = o.shadow !== false; m.receiveShadow = true; (o.to || L.userData.body).add(m); L.userData.meshes.push(m); if (L.userData.top) m.renderOrder = 20;
         if (o.line !== false) { const e = new T.EdgesGeometry(geo, o.th || 30); if (e.attributes.position.count) m.add(new T.LineSegments2(new T.LineSegmentsGeometry().fromEdgesGeometry(e), L.userData.lm)); }
         return m;
       },
@@ -148,21 +151,22 @@ window.Anatomy = window.Anatomy || {};
       wire(L, pts, width, color, to) {
         const g = new T.LineGeometry(); g.setPositions(pts.flat());
         const c = L.userData.wm || (L.userData.wm = {}), id = width + color;
-        if (!c[id]) { c[id] = lineMat({ color: lin(color), linewidth: width }); L.userData.extra.push(c[id]); }
-        const l = new T.Line2(g, c[id]); (to || L.userData.body).add(l); return l;
+        if (!c[id]) { c[id] = lineMat({ color: lin(color), linewidth: width, depthTest: !L.userData.top }); L.userData.extra.push(c[id]); }
+        const l = new T.Line2(g, c[id]); if (L.userData.top) l.renderOrder = 19; (to || L.userData.body).add(l); return l;
       },
       /* a line with small arrowheads that travel along it; call .move(phase) each frame */
       flow(L, pts, n, width, color, matKey, size, to) {
         K.wire(L, pts, width, color, to);
         const acc = [0]; for (let i = 1; i < pts.length; i++) acc.push(acc[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]));
         const len = acc[acc.length - 1], g = new T.ConeGeometry(size * 0.42, size, 10), up = new T.Vector3(0, 1, 0), d = new T.Vector3();
-        const heads = Array.from({ length: n }, () => { const m = new T.Mesh(g, K.mat(L, matKey)); (to || L.userData.body).add(m); return m; });
-        return { len, move(ph) {
+        const heads = Array.from({ length: n }, () => { const m = new T.Mesh(g, K.mat(L, matKey)); if (L.userData.top) m.renderOrder = 20; (to || L.userData.body).add(m); return m; });
+        return { len, move(ph, sign, size2) { /* sign -1 turns the arrows round; size2 scales them */
           heads.forEach((m, j) => {
             const s = ((((ph / len + j / n) % 1) + 1) % 1) * len; let i = 1; while (i < acc.length - 1 && acc[i] < s) i++;
             const f = (s - acc[i - 1]) / (acc[i] - acc[i - 1] || 1), a = pts[i - 1], b = pts[i];
             m.position.set(lp(a[0], b[0], f), lp(a[1], b[1], f), lp(a[2], b[2], f));
-            m.quaternion.setFromUnitVectors(up, d.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize());
+            d.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize(); if (sign < 0) d.negate();
+            m.quaternion.setFromUnitVectors(up, d); if (size2 != null) m.scale.setScalar(Math.max(0.001, size2));
           });
         } };
       },
@@ -246,12 +250,18 @@ window.Anatomy = window.Anatomy || {};
         c.forEach((i, n) => { i.ly = Math.max(i.ly, W < 560 ? 66 : 92, n ? c[n - 1].ly + 33 : 0); });
         const over = c.length ? c[c.length - 1].ly - (H - 70) : 0; if (over > 0) c.forEach((i) => { i.ly -= over; });
       }
-      items.forEach(({ el, x, y, ly, tw, w, s }) => {
-        let lx, d;
-        if (s === 'R') { lx = Math.min(W - tw - 4, Math.max(cR - tw, x + 22)); d = `M${lx - 1},${ly}L${x + 3},${y}`; }
-        else if (s === 'L') { lx = Math.max(4, Math.min(cL, x - 22 - tw)); d = `M${lx + tw + 1},${ly}L${x - 3},${y}`; }
-        else { lx = Math.max(4, Math.min(W - tw - 4, x - tw / 2)); const up = y > 110; ly = up ? y - 40 : y + 40; d = `M${lx + tw / 2},${ly + (up ? 15 : -15)}L${x},${y + (up ? -3 : 3)}`; }
-        el.d.style.transform = `translate(${lx.toFixed(1)}px,${(ly - 14).toFixed(1)}px)`; el.d.style.opacity = qv * w; el.p.style.opacity = qv * w; el.p.setAttribute('d', d);
+      /* side labels keep their column; the rest try spots round their part until one is free */
+      const boxes = [], hit = (a, g) => boxes.some((b) => b.g === g && a[0] < b.r[2] + 5 && a[2] > b.r[0] - 5 && a[1] < b.r[3] + 4 && a[3] > b.r[1] - 4);
+      const put = (it, lx, ly, d) => { const { el, tw, w, g } = it; boxes.push({ g, r: [lx, ly - 14, lx + tw, ly + 14] }); el.d.style.transform = `translate(${lx.toFixed(1)}px,${(ly - 14).toFixed(1)}px)`; el.d.style.opacity = qv * w; el.p.style.opacity = qv * w; el.p.setAttribute('d', d); };
+      items.filter((i) => i.s !== 'U').forEach((it) => {
+        const { x, y, ly, tw } = it, R2 = it.s === 'R', lx = R2 ? Math.min(W - tw - 4, Math.max(cR - tw, x + 22)) : Math.max(4, Math.min(cL, x - 22 - tw));
+        put(it, lx, ly, R2 ? `M${lx - 1},${ly}L${x + 3},${y}` : `M${lx + tw + 1},${ly}L${x - 3},${y}`);
+      });
+      items.filter((i) => i.s === 'U').forEach((it) => {
+        const { x, y, tw, g } = it, fit = (v) => Math.max(4, Math.min(W - tw - 4, v)); let best = null;
+        for (const dy of [-42, 42, -78, 78, -114, 114, -150, 150]) { for (const dx of [0, -tw * 0.45, tw * 0.45]) { const lx = fit(x - tw / 2 + dx), ly = y + dy; if (ly < (W < 560 ? 66 : 92) || ly > H - 70 || hit([lx, ly - 14, lx + tw, ly + 14], g)) continue; best = [lx, ly]; break; } if (best) break; }
+        if (!best) best = [fit(x - tw / 2), y > 130 ? y - 42 : y + 42];
+        const [lx, ly] = best, up = ly < y; put(it, lx, ly, `M${Math.max(lx + 8, Math.min(lx + tw - 8, x))},${ly + (up ? 15 : -15)}L${x},${y + (up ? -3 : 3)}`);
       });
     }
 
@@ -277,7 +287,7 @@ window.Anatomy = window.Anatomy || {};
       info.on = on; info.rev = paused ? 0 : speed; info.shown = speed;
       M.tick(dt, info);
       CUT.on.value = X.cut > 0.01 ? 1 : 0; CUT.dpr.value = R.getPixelRatio();
-      PL[0].constant = lp(26, 0, sm(X.cut || 0)); PL[1].constant = lp(26, 0, sm(X.cut || 0));
+      PL.forEach((p, i) => { p.constant = lp(FAR, CUTS[i][1], sm(X.cut || 0)); });
 
       const hs = hov && PARTS[hov].L.some((n) => LY[n].userData.mod === modOf(S) && !LY[n].userData.hidden);
       if (hs) hovLast = hov;

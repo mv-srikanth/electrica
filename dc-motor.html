@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anatomy of a DC motor</title>
+<meta name="description" content="A DC shunt motor in 3D that comes apart as you scroll: yoke, poles, armature winding, commutator and brushes, torque, back EMF and speed, cooling and a quarter section.">
+<meta name="claude:search" content="A long scroll explainer on the DC shunt motor. A 3D two-pole motor comes apart as you scroll, with one armature coil picked out from slot to commutator, labelled callouts, a live slice showing current and force on every conductor, and a speed chart with load and field sliders. Appendices cover losses, the rating plate, a worked example and viva questions. In the style of an exploded-view engineering figure.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/anatomy.css">
+<link rel="stylesheet" href="css/site-header.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html" aria-label="Electrica home">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#121C25"/><circle cx="12" cy="16" r="7" fill="none" stroke="#E38A50" stroke-width="2.4"/><circle cx="20" cy="16" r="7" fill="none" stroke="#5DB1FF" stroke-width="2.4"/></svg>
+    <span class="brand-t"><span class="word">Electr<span>i</span>ca</span><span class="credit">Prepared by <b>Dr M. V. Srikanth</b>, EEE, VWU</span></span>
+  </a>
+  <nav class="sitenav" aria-label="Sections">
+    <a href="index.html" aria-current="true"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.2"/><path d="M8 2v3.8M8 10.2V14M2 8h3.8M10.2 8H14"/></svg>Machines</a>
+    <a href="substation.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 4.5 14.5M8 1.5l3.5 13M3.5 5h9M5.2 9h5.6M5.9 9l4.6 5.5M10.1 9l-4.6 5.5"/></svg>Power systems</a>
+    <a href="digital.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 11.5h3v-7h3.5v7h3.5v-7h3"/></svg>Digital</a>
+    <a href="films.html"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10"/><path d="M6.5 5.8v4.4L10.4 8z"/></svg>Films</a>
+  </nav>
+</header>
+<main class="wrap">
+ <div class="stage">
+  <div class="frame" id="frame" role="img" aria-label="A 3D DC motor that comes apart into labelled parts as you scroll. Drag to turn it.">
+   <div id="msg"><svg viewBox="0 0 400 260" aria-hidden="true" fill="#fff" stroke="#1c1a17" stroke-width="1.3" stroke-linejoin="round"><path d="M110 200h46v20h-58zM244 200h46l12 20h-58z" fill="#dbe6ea"/><rect x="92" y="54" width="216" height="150" fill="#dbe6ea"/><path d="M92 62H70q-12 0-12 12v110q0 12 12 12h22zM308 62h20q12 0 12 12v110q0 12-12 12h-20z"/><path d="M340 118h42v24h-42zM352 118v-5h22v5" fill="#f4f1ea"/><path d="M66 96h18v66H66z" fill="#f3d2b8"/><circle cx="200" cy="129" r="46"/><circle cx="200" cy="129" r="20" fill="#f3d2b8"/></svg>
+    <span class="mono">Winding the armature…</span></div>
+  </div>
+ </div>
+
+ <div class="text">
+  <section class="ch" data-n="The assembled motor">
+   <nav class="kin" aria-label="Machines"><a href="transformer.html">Transformer</a><a href="distribution-transformer.html">Distribution transformer</a><a href="dc-motor.html" aria-current="page">DC motor</a><a href="induction-motor.html">Induction motor</a><a href="alternator.html">Alternator</a></nav>
+   <h1>Anatomy of a DC motor</h1>
+   <p class="drop">A DC motor runs from a steady current, yet the current in its <span data-part="awind">windings</span> must keep changing direction. A ring of copper segments on the shaft, the <span data-part="comm">commutator</span>, does the switching as the motor turns. It is an elegant idea, and it makes this the easiest of all motors to control. This one is a 1.5 kW, 220 V shunt motor that runs at 1500 rpm.</p>
+   <div class="hint mono">↓ Scroll to take it apart</div>
+  </section>
+
+  <section class="ch" data-n="Exploded view">
+   <div class="kick mono">The whole machine</div>
+   <p>A DC motor needs two magnetic circuits that push against each other. One is fixed: the <span data-part="field">field coils</span> on their <span data-part="poles">poles</span>. The other turns: the <span data-part="armature">armature</span>. The trick is to keep them at right angles to each other while one of them spins, and that is the job of the <span data-part="comm">commutator</span> and <span data-part="brushes">brushes</span>.<span class="fn"><span class="fn-pop">Zénobe Gramme built one of the first practical DC generators in 1871. At the Vienna exhibition of 1873 one of his machines was wired to another that was running, and it began to turn: the generator was also a motor.</span></span></p>
+   <ol class="jobs">
+    <li><b><i style="--c:#1f4a5e"></i><span><span data-part="yoke">Yoke</span></span></b><span>Outer frame, and the return path for the flux.</span></li>
+    <li><b><i style="--c:linear-gradient(90deg,#aab2ba 50%,#6b2412 50%)"></i><span><span data-part="poles">Poles</span> &amp; <span data-part="field">field</span></span></b><span>Make a steady magnetic field across the armature.</span></li>
+    <li><b><i style="--c:#d0691c"></i><span><span data-part="awind">Armature</span></span></b><span>Carries the main current and feels the force.</span></li>
+    <li><b><i style="--c:#e8965a"></i><span><span data-part="comm">Commutator</span></span></b><span>Reverses each coil’s current at the right moment.</span></li>
+    <li><b><i style="--c:#33363b"></i><span><span data-part="brushes">Brushes</span></span></b><span>Pass current to the turning commutator.</span></li>
+   </ol>
+   <p>In a shunt motor the field coils are connected straight across the supply, in parallel with the armature.</p>
+  </section>
+  <section class="ch" data-n="Yoke">
+   <div class="kick mono">The yoke</div>
+   <p>In an induction motor the frame is only a holder. Here it works for its living. The flux that crosses the armature has to get back from the south pole to the north, and it goes round through this <span data-part="yoke">ring</span>, half on each side. So it is made of thick steel, not aluminium.</p>
+   <p>The field is steady, so the yoke does not need to be laminated. A solid ring, cast or rolled from plate, will do.</p>
+   <p>The <span data-part="poles">poles</span> are bolted to its inside, and the feet, the terminal box and both end covers are fixed to it.</p>
+  </section>
+  <section class="ch" data-n="Poles and field">
+   <div class="kick mono">Field poles and coils</div>
+   <p>Two <span data-part="poles">poles</span> face each other across the armature. Each widens at the tip into a pole shoe, which spreads the flux evenly over the armature and stops the <span data-part="field">coil</span> from slipping off. The shoes are laminated, because the slots of the armature sweeping past them make the flux at their surface ripple.</p>
+   <p>The coils have many turns of fine wire. Their resistance is 489 Ω, so on 220 V they take only 0.45 A, about 5% of the motor’s current. The current runs opposite ways in the two coils as seen from the armature, which makes one face a north pole and the other a south.</p>
+   <p>Reverse the field current, or the armature current, and the motor turns the other way. Reverse both, by swapping the supply leads, and it carries on in the same direction.</p>
+  </section>
+  <section class="ch" data-n="Armature core">
+   <div class="kick mono">The armature core</div>
+   <p>The <span data-part="acore">core</span> is what turns, and it turns in a fixed field. Seen from the steel, that field reverses twice in every revolution: 50 times a second at 1500 rpm. So this core must be laminated, like a transformer’s.</p>
+   <p>Its 16 slots hold the conductors near the surface, where the field is strongest and their distance from the <span data-part="shaft">shaft</span> gives the most torque. The air holes let the <span data-part="fan">fan</span> draw cooling air through the middle.</p>
+   <p>The slots do something less obvious too. The force acts mostly on the steel teeth and not on the wires themselves, so the insulation is not crushed.</p>
+  </section>
+  <section class="ch" data-n="Armature winding">
+   <div class="kick mono">The armature winding</div>
+   <p>Sixteen coils lie in the 16 slots. Each has one side at the top of a slot and the other at the bottom of a slot almost half a turn away, so when one side is under the north pole the other is under the south. The forces on the two sides then turn the armature the same way.</p>
+   <p>One <span data-part="coil">coil</span> is coloured here. Follow it: down one slot, across the back, up the other, and out to the <span data-part="comm">commutator</span>, where its two ends are joined to neighbouring segments. The next coil starts where this one finishes, and so on round until the winding closes on itself.</p>
+   <p>The <span data-part="brushes">brushes</span> touch it at two opposite points, so the current divides into two equal paths. The white bands stop the coil ends from being flung outwards.</p>
+  </section>
+  <section class="ch" data-n="Commutator and brushes">
+   <div class="kick mono">The commutator and brushes</div>
+   <p>The <span data-part="comm">commutator</span> is a ring of copper segments, separated by thin mica. It is a rotating switch. As a segment passes from one <span data-part="brushes">brush</span> to the other, the current in the coil joined to it reverses. That happens just as the coil passes midway between the poles, where it makes no torque anyway.</p>
+   <p>So although every coil carries alternating current, the pattern seen from outside stays still: current one way under the north pole, the other way under the south.</p>
+   <p>The brushes are blocks of carbon, pressed on by springs. Carbon slides well, and its resistance helps the current die away in the coil being switched. Even so they spark a little and wear down, and they must be inspected and replaced. This is the main reason induction motors took over from DC motors in most work.</p>
+  </section>
+  <section class="ch" data-n="Making torque">
+   <div class="kick mono">How it makes torque</div>
+   <p>This is a thin slice, seen from the drive end. A dot is current coming towards you, a cross is current going away. A conductor of length <i>L</i> carrying current <i>I</i> across a field <i>B</i> feels a force:</p>
+   <p class="eq"><i>F</i> = <i>B I L</i></p>
+   <p>Watch one conductor as it crosses the <span data-part="brushes">brush axis</span>. Its dot becomes a cross, and the <span data-part="force">force</span> on it keeps pushing the same way round. Add up all the conductors and the torque comes to</p>
+   <p class="eq"><i>T</i> = <i>k Φ I</i><sub>a</sub></p>
+   <p>Torque depends on two things only, the flux and the armature current. That is why a DC motor is so easy to control.</p>
+   <div class="act"><button class="pill" id="rev" type="button">Reverse the armature current</button><p>The field stays as it is, so the force on every conductor turns round.</p></div>
+  </section>
+  <section class="ch" data-n="Back EMF and speed">
+   <div class="kick mono">Back EMF and speed</div>
+   <p>A turning armature is also a generator. Its conductors cut the field and an EMF is induced in them that opposes the supply: the back EMF. Only the small difference between the two drives current through the armature resistance.</p>
+   <p class="eq"><i>I</i><sub>a</sub> = (<i>V</i> − <i>E</i><sub>b</sub>) ÷ <i>R</i><sub>a</sub> &nbsp; and &nbsp; <i>E</i><sub>b</sub> = <i>k Φ ω</i></p>
+   <figure class="plot"><svg id="ts" role="img" aria-label="Speed against torque: almost flat, from 1602 rpm at no load to 1500 rpm at full load"></svg></figure>
+   <label class="dial" for="load">Load <input id="load" type="range" min="0" max="20" step="0.05" value="9.55"></label>
+   <label class="dial" for="fld">Field <input id="fld" type="range" min="45" max="100" step="1" value="100"></label>
+   <dl class="read" id="read"></dl>
+   <p style="margin-top:1em">Add load and the speed falls slightly, the back EMF with it, and more current flows. Weaken the field and the motor speeds up to regain its back EMF.<span class="fn"><span class="fn-pop">At the moment of starting there is no back EMF. Straight across 220 V this armature would take 220 ÷ 1.9 = 116 A, fourteen times its rated current. A starter adds resistance and cuts it out as the motor gains speed. If the field circuit breaks on light load, the motor can race to a dangerous speed.</span></span></p>
+  </section>
+  <section class="ch" data-n="Covers, fan and bearings">
+   <div class="kick mono">Covers, fan and bearings</div>
+   <p>The <span data-part="covers">end covers</span> carry the <span data-part="bearings">bearings</span> and hold the armature central between the poles. The one at the commutator end has large windows, normally closed by a band, so that the brushes can be checked and changed without taking the motor apart.</p>
+   <p>The <span data-part="fan">fan</span> sits inside, on the shaft. It draws air in at the commutator end, along the armature and field coils, and out through the drive-end cover. Air that passes over the brushes also carries carbon dust away, which would otherwise build up on the insulation.</p>
+   <p>This motor is open to the room, so it is cooled well for its size but is not suited to wet or dusty places.</p>
+  </section>
+  <section class="ch" data-n="In section">
+   <div class="kick mono">Put together, in section</div>
+   <p>With a quarter cut away you can follow both currents. The small one goes round the <span data-part="field">field coils</span> and never moves. The large one enters through a <span data-part="brushes">brush</span>, passes through the <span data-part="comm">commutator</span> into the <span data-part="awind">armature winding</span>, and leaves by the other brush.</p>
+   <p>Trace the flux as well: down through one <span data-part="poles">pole</span>, across the gap, through the <span data-part="acore">armature</span>, across the second gap and back round the <span data-part="yoke">yoke</span>. Everything in the machine is on one of those two paths, or holds something that is.</p>
+  </section>
+ </div>
+</main>
+
+<section class="band" id="losses" data-n="Where the power goes">
+ <div class="in">
+  <div class="kick mono">Appendix A</div>
+  <h2>Where the power goes</h2>
+  <p class="lead">At full load the motor takes in 1901 W and gives 1500 W at the shaft, an efficiency of 79%. The bars show the 401 W that is lost. Values are for this example motor.</p>
+  <div class="bars">
+   <div class="bar"><p><b>Friction, windage and core</b><br>Bearings, brushes, fan, and the armature steel</p><div class="track"><i style="width:72.0%"></i><span>175 W</span></div></div>
+   <div class="bar"><p><b>Armature copper</b><br><i>I</i><sub>a</sub>²<i>R</i><sub>a</sub>, brushes included; grows with load</p><div class="track"><i style="width:52.3%"></i><span>127 W</span></div></div>
+   <div class="bar"><p><b>Field copper</b><br>Needed all the time the motor is switched on</p><div class="track"><i style="width:40.7%"></i><span>99 W</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="rating-plate" data-n="The rating plate">
+ <div class="in">
+  <div class="kick mono">Appendix B</div>
+  <h2>The rating plate, line by line</h2>
+  <table class="tab"><thead><tr><th class="mono" scope="col">Item</th><th class="mono" scope="col">Plate</th><th class="mono" scope="col">What it tells you</th></tr></thead><tbody>
+   <tr><th scope="row">Type</th><td class="v">DC shunt</td><td>The field is connected across the supply. A series motor has its field in line with the armature.</td></tr>
+   <tr><th scope="row">Output</th><td class="v">1.5 kW</td><td>Mechanical power at the shaft.</td></tr>
+   <tr><th scope="row">Voltage</th><td class="v">220 V DC</td><td>Applied to both the armature and the field.</td></tr>
+   <tr><th scope="row">Current</th><td class="v">8.6 A</td><td>Total from the supply: 8.2 A in the armature and 0.45 A in the field.</td></tr>
+   <tr><th scope="row">Speed</th><td class="v">1500 rpm</td><td>At full load and full field. With no load it runs a little faster.</td></tr>
+   <tr><th scope="row">Duty</th><td class="v">S1</td><td>Can run at full load continuously.</td></tr>
+   <tr><th scope="row">Insulation</th><td class="v">Class F</td><td>Rated for 155 °C at the hottest point.</td></tr>
+  </tbody></table>
+ </div>
+</section>
+
+<section class="band" id="worked-example" data-n="Worked example">
+ <div class="in">
+  <div class="kick mono">Appendix C</div>
+  <h2>Full load, worked through</h2>
+  <p class="lead">Armature resistance 1.9 Ω including the brushes; field resistance 489 Ω.</p>
+  <ol class="steps">
+   <li><span>Field current</span><span>220 ÷ 489</span><b>0.45 A</b></li>
+   <li><span>Armature current</span><span>line − field = 8.64 − 0.45</span><b>8.19 A</b></li>
+   <li><span>Back EMF</span><span><i>V</i> − <i>I</i><sub>a</sub><i>R</i><sub>a</sub> = 220 − 8.19 × 1.9</span><b>204.4 V</b></li>
+   <li><span>Power converted</span><span><i>E</i><sub>b</sub> <i>I</i><sub>a</sub> = 204.4 × 8.19</span><b>1674 W</b></li>
+   <li><span>Shaft output</span><span>less friction, windage and core loss = 1674 − 174</span><b>1500 W</b></li>
+   <li><span>Shaft torque</span><span>1500 ÷ (2π × 1500 ÷ 60)</span><b>9.55 N·m</b></li>
+   <li><span>Input</span><span>220 × 8.64</span><b>1901 W</b></li>
+   <li><span>Efficiency</span><span>1500 ÷ 1901</span><b>78.9 %</b></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" id="viva" data-n="Viva questions">
+ <div class="in">
+  <div class="kick mono">Appendix D</div>
+  <h2>Six viva questions</h2>
+  <div class="viva">
+   <details><summary>What does the commutator do?</summary><p>It reverses the current in each coil as the coil passes between the poles, so that the torque always acts the same way round.</p></details>
+   <details><summary>Why is the armature laminated but the yoke solid?</summary><p>The armature turns in a fixed field, so its steel sees a changing flux and would carry eddy currents. The flux in the yoke is steady.</p></details>
+   <details><summary>Why does a DC motor need a starter?</summary><p>At standstill there is no back EMF, so only the small armature resistance limits the current. This motor would draw about 116 A.</p></details>
+   <details><summary>How is the speed of a shunt motor raised above its rated value?</summary><p>By weakening the field. With less flux the armature must turn faster to produce the same back EMF.</p></details>
+   <details><summary>What happens if the field circuit opens while the motor is running?</summary><p>The flux drops to the small residual value. A lightly loaded motor then speeds up dangerously, so a field-failure relay is fitted.</p></details>
+   <details><summary>How would you reverse a shunt motor?</summary><p>Reverse either the field or the armature connections, but not both.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="next" aria-label="Next machine">
+ <a href="induction-motor.html"><span class="mono">Next machine</span><b>Induction motor</b><span>3.7 kW · 415 V</span><img src="media/machines/induction-motor.webp" alt="" loading="lazy" width="640" height="560"></a>
+</section>
+
+<nav aria-label="Sections on this page"><ol class="toc" id="toc"></ol></nav>
+<footer>
+ <p>Prepared by Dr M. V. Srikanth, EEE, VWU</p>
+ <p><a href="index.html">Machines</a> · <a href="substation.html">Power systems</a> · <a href="digital.html">Digital</a> · <a href="films.html">Films</a></p>
+ <p>Page style after “Anatomy of a watch” by Anthony Morris &amp; Claude</p>
+</footer>
+
+<!-- 3D library, kept in this folder so the page also works offline -->
+<script src="js/vendor/three.min.js"></script>
+<script src="js/vendor/lines/LineSegmentsGeometry.js"></script>
+<script src="js/vendor/lines/LineGeometry.js"></script>
+<script src="js/vendor/lines/LineMaterial.js"></script>
+<script src="js/vendor/lines/LineSegments2.js"></script>
+<script src="js/vendor/lines/Line2.js"></script>
+<!-- the scroll figure and shared parts, then this machine -->
+<script src="js/anatomy/shapes.js"></script>
+<script src="js/anatomy/stage.js"></script>
+<script src="js/anatomy/kit.js"></script>
+<script src="js/anatomy/dc-motor.js"></script>
+</body>
+</html>

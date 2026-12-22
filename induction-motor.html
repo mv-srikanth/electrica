@@ -11,8 +11,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/anatomy.css">
+<link rel="stylesheet" href="css/site-header.css">
 </head>
 <body>
+<header class="top">
+  <a class="brand" href="index.html" aria-label="Electrica home">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#121C25"/><circle cx="12" cy="16" r="7" fill="none" stroke="#E38A50" stroke-width="2.4"/><circle cx="20" cy="16" r="7" fill="none" stroke="#5DB1FF" stroke-width="2.4"/></svg>
+    <span class="brand-t"><span class="word">Electr<span>i</span>ca</span><span class="credit">Prepared by <b>Dr M. V. Srikanth</b>, EEE, VWU</span></span>
+  </a>
+  <nav class="sitenav" aria-label="Sections">
+    <a href="index.html" aria-current="true"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.2"/><path d="M8 2v3.8M8 10.2V14M2 8h3.8M10.2 8H14"/></svg>Machines</a>
+    <a href="substation.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 4.5 14.5M8 1.5l3.5 13M3.5 5h9M5.2 9h5.6M5.9 9l4.6 5.5M10.1 9l-4.6 5.5"/></svg>Power systems</a>
+    <a href="digital.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 11.5h3v-7h3.5v7h3.5v-7h3"/></svg>Digital</a>
+    <a href="films.html"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10"/><path d="M6.5 5.8v4.4L10.4 8z"/></svg>Films</a>
+  </nav>
+</header>
 <main class="wrap">
  <div class="stage">
   <div class="frame" id="frame" role="img" aria-label="A 3D induction motor that comes apart into labelled parts as you scroll. Drag to turn it.">
@@ -26,7 +39,7 @@
 
  <div class="text">
   <section class="ch" data-n="The assembled motor">
-   <p class="home mono"><a href="index.html">← Electrica machines</a></p>
+   <nav class="kin" aria-label="Machines"><a href="transformer.html">Transformer</a><a href="distribution-transformer.html">Distribution transformer</a><a href="dc-motor.html">DC motor</a><a href="induction-motor.html" aria-current="page">Induction motor</a><a href="alternator.html">Alternator</a></nav>
    <h1>Anatomy of an induction motor</h1>
    <p class="drop">An induction motor has one moving assembly, and no wire reaches it. Three-phase current in the <span data-part="winding">stator winding</span> makes a magnetic field that turns. The field drives currents in a cage of <span data-part="cage">bare metal bars</span>, and the force on those currents turns the <span data-part="shaft">shaft</span>. This one is a 3.7 kW (5 hp), four-pole, 415 V motor in a 112M frame, a size you will find on pumps, lathes and flour mills.</p>
    <div class="hint mono">↓ Scroll to take it apart</div>
@@ -196,6 +209,10 @@
    <details><summary>How would you reverse the motor?</summary><p>Exchange any two of the three supply leads. The phase sequence reverses, so the field, and the rotor with it, turns the other way.</p></details>
   </div>
  </div>
+</section>
+
+<section class="next" aria-label="Next machine">
+ <a href="alternator.html"><span class="mono">Next machine</span><b>Alternator</b><span>50 kVA · 415 V</span><img src="media/machines/alternator.webp" alt="" loading="lazy" width="640" height="560"></a>
 </section>
 
 <nav aria-label="Sections on this page"><ol class="toc" id="toc"></ol></nav>

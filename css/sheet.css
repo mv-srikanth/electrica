@@ -1,0 +1,58 @@
+/* Electrica: the drawing-sheet look, loaded last on the explorer, power-systems, digital and films pages
+   so that they match the Machines pages: white paper, black ink, serif headings, copper only for links and labels.
+   It changes colours, type and corners. Layout stays in the page files before it. */
+:root {
+  --bg: #FFFFFF; --panel: #FFFFFF; --raise: #FFFFFF; --sunk: #FAF7F1; --track: #EFEAE0; --track-on: #FFFFFF;
+  --ink: #1C1A17; --ink2: #3A362F; --muted: #575147;
+  --hi: #26231E; --mid: #7D766B; --lo: #B3AC9F; --faint: #DDD7CC; --frame: #CFC8BB; --line: #E6E1D8; --line2: #CFC8BB; --lit: #96480F;
+  --accent: #1C1A17; --accent-hi: #3A362F; --on-accent: #FFFFFF; --tint: #F5EFE5; --brand: #96480F;
+  --stage: #FFFFFF; --bench: #F1EDE5;
+  --r: 4px; --r-sm: 999px; --card: none; --lift: none;
+  --display: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #171512; --panel: #1E1B17; --raise: #27231E; --sunk: #1A1814; --track: #12100E; --track-on: #2E2A24;
+    --ink: #F1ECE3; --ink2: #D3CCC0; --muted: #A79F92; --hi: #E4DDD1; --mid: #857D70; --lo: #544E45; --faint: #332F29; --frame: #474138; --line: #2D2924; --line2: #474138; --lit: #E8A06A;
+    --accent: #F1ECE3; --accent-hi: #FFFFFF; --on-accent: #1C1A17; --tint: #332B22; --brand: #E8A06A; --stage: #1C1916; --bench: #26221D;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #171512; --panel: #1E1B17; --raise: #27231E; --sunk: #1A1814; --track: #12100E; --track-on: #2E2A24;
+  --ink: #F1ECE3; --ink2: #D3CCC0; --muted: #A79F92; --hi: #E4DDD1; --mid: #857D70; --lo: #544E45; --faint: #332F29; --frame: #474138; --line: #2D2924; --line2: #474138; --lit: #E8A06A;
+  --accent: #F1ECE3; --accent-hi: #FFFFFF; --on-accent: #1C1A17; --tint: #332B22; --brand: #E8A06A; --stage: #1C1916; --bench: #26221D;
+}
+/* the header follows the theme on these pages, and runs to the edges of the window */
+.top { --hi: var(--ink); --hm: var(--muted); --hl: var(--line2); --hp: var(--bg); --ha: var(--brand);
+}
+body .top { margin-inline: -16px; padding-inline: 16px; }
+
+.bay-head h1, .bay-top h1, .bhead h1, h1 { font-family: var(--display); font-weight: 600; letter-spacing: -.01em; line-height: 1.08; text-transform: none; }
+.eyebrow, .kicker, .bay-head p:last-child, .corner { font-family: var(--body); letter-spacing: 0; text-transform: none; }
+.eyebrow { font-size: 15px; font-weight: 700; color: var(--ink); }
+.kicker { font-size: 15px; font-weight: 600; color: var(--brand); }
+.bay-head p:last-child { font-size: 15.5px; color: var(--muted); }
+.corner { font-size: 13.5px; font-weight: 600; }
+.viewer .stage { background-image: radial-gradient(var(--faint) 1px, transparent 1.2px); background-size: 6px 6px; }
+.formula { border-left: 0; border-block: 1px dotted var(--brand); border-radius: 0; background: none; font-family: var(--display); }
+.marker { background: var(--panel); color: var(--ink); border-color: var(--frame); }
+.tip, .chip { border-radius: 4px; }
+.models a, .seg button, .seg2 button, .sg button, .tabs button { border-radius: 999px; }
+.models, .seg, .seg2, .sg, .tabs { border-radius: 24px; }
+.theme-btn svg { width: 19px; height: 19px; }
+.film-info a, .info a { color: var(--brand); }
+.mbtn svg, .mbtn .ico { border-radius: 4px; }
+.viewpad button { border-radius: 50%; }
+.diagram { border-radius: 4px; }
+.fld input[type="text"], .fld select { border-radius: 4px; }
+
+/* small labels: plain words in the text font instead of spaced capitals */
+.eyebrow a { color: var(--brand); }
+.slider, .detail dt, .plate h2, .plate dt, .plate .ex, .lab-room, .pop .pk, .dd dt, .rel span, .task b, .badge, .fl, .tt caption, .film .corner, .film-soon, .sld-wrap .eyebrow {
+  font-family: var(--body); text-transform: none; letter-spacing: 0; font-weight: 600;
+}
+.slider, .detail dt, .plate dt, .dd dt, .fl, .tt caption, .film .corner { font-size: 14px; }
+.plate h2 { font-family: var(--display); font-size: 19px; }
+
+/* substation: a taller 3D panel, so the site is easy to see and the layer switches fit beside it */
+@media (min-width: 1120px) and (min-height: 720px) { .sub-main { grid-template-rows: minmax(max(660px, 76vh), 1fr) auto; } }

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anatomy of a distribution transformer</title>
+<meta name="description" content="A 1 MVA, 11 kV / 433 V oil-filled distribution transformer in 3D that comes apart as you scroll: three-limb core, windings, Dyn11, tap changer, oil cooling, conservator, Buchholz relay, cable boxes and a section.">
+<meta name="claude:search" content="A long scroll explainer on the 1 MVA oil-immersed distribution transformer. A 3D three-phase transformer comes apart as you scroll, with labelled callouts, live flux in the three limbs, a delta-star clock diagram, a working tap changer, oil circulation, a Buchholz relay you can test, and a section. Appendices cover losses, the rating plate, a worked example and viva questions. In the style of an exploded-view engineering figure.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/anatomy.css">
+<link rel="stylesheet" href="css/site-header.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html" aria-label="Electrica home">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#121C25"/><circle cx="12" cy="16" r="7" fill="none" stroke="#E38A50" stroke-width="2.4"/><circle cx="20" cy="16" r="7" fill="none" stroke="#5DB1FF" stroke-width="2.4"/></svg>
+    <span class="brand-t"><span class="word">Electr<span>i</span>ca</span><span class="credit">Prepared by <b>Dr M. V. Srikanth</b>, EEE, VWU</span></span>
+  </a>
+  <nav class="sitenav" aria-label="Sections">
+    <a href="index.html" aria-current="true"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.2"/><path d="M8 2v3.8M8 10.2V14M2 8h3.8M10.2 8H14"/></svg>Machines</a>
+    <a href="substation.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 4.5 14.5M8 1.5l3.5 13M3.5 5h9M5.2 9h5.6M5.9 9l4.6 5.5M10.1 9l-4.6 5.5"/></svg>Power systems</a>
+    <a href="digital.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 11.5h3v-7h3.5v7h3.5v-7h3"/></svg>Digital</a>
+    <a href="films.html"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10"/><path d="M6.5 5.8v4.4L10.4 8z"/></svg>Films</a>
+  </nav>
+</header>
+<main class="wrap">
+ <div class="stage">
+  <div class="frame" id="frame" role="img" aria-label="A 3D oil-filled distribution transformer that comes apart into labelled parts as you scroll. Drag to turn it.">
+   <div id="msg"><svg viewBox="0 0 400 300" aria-hidden="true" fill="#fff" stroke="#1c1a17" stroke-width="1.3" stroke-linejoin="round"><rect x="110" y="20" width="150" height="42" rx="18" fill="#dbe6ea"/><path d="M140 62v32M226 62v32"/><path d="M92 94h216v10H92z" fill="#dbe6ea"/><path d="M98 104h204v150H98z" fill="#dbe6ea"/><path d="M58 124h40v90H58zM302 120h46v104h-46z"/><path d="M112 122h76v112h-76zM212 122h76v112h-76z"/><path d="M122 122v112M132 122v112M142 122v112M152 122v112M162 122v112M172 122v112M182 122v112M222 122v112M232 122v112M242 122v112M252 122v112M262 122v112M272 122v112M282 122v112" stroke="#96480f" stroke-width=".9"/><path d="M110 254h180v12H110z" fill="#dbe6ea"/><circle cx="132" cy="276" r="9"/><circle cx="268" cy="276" r="9"/></svg>
+    <span class="mono">Filling the tank with oil…</span></div>
+  </div>
+ </div>
+
+ <div class="text">
+  <section class="ch" data-n="The assembled transformer">
+   <nav class="kin" aria-label="Machines"><a href="transformer.html">Transformer</a><a href="distribution-transformer.html" aria-current="page">Distribution transformer</a><a href="dc-motor.html">DC motor</a><a href="induction-motor.html">Induction motor</a><a href="alternator.html">Alternator</a></nav>
+   <h1>Anatomy of a distribution transformer</h1>
+   <p class="drop">A distribution transformer is the last step on electricity’s way to you. Power travels to a town at 11 000 V and leaves this machine at 433 V, ready for motors and lights. Inside its <span data-part="tank">steel tank</span> it has the same <span data-part="core">core</span> and coils as any transformer, sunk in oil. This one is rated at 1000 kVA, or 1 MVA, enough for a college campus or a small factory.</p>
+   <div class="hint mono">↓ Scroll to take it apart</div>
+  </section>
+
+  <section class="ch" data-n="Exploded view">
+   <div class="kick mono">The whole machine</div>
+   <p>Lift the <span data-part="cover">cover</span> and the <span data-part="active">active part</span> comes out in one piece: a core with three limbs, one for each phase, and two windings on each limb. Everything else is there to keep it cool, dry and safe.</p>
+   <ol class="jobs">
+    <li><b><i style="--c:linear-gradient(90deg,#8d99a6 25%,#c4685c 25% 50%,#dcb04a 50% 75%,#6485c2 75%)"></i><span><span data-part="active">Active part</span></span></b><span>Core and windings. This alone does the transforming.</span></li>
+    <li><b><i style="--c:#1f4a5e"></i><span><span data-part="tank">Tank</span> &amp; oil</span></b><span>The oil insulates the windings and carries heat away.</span></li>
+    <li><b><i style="--c:#3b7488"></i><span><span data-part="rads">Radiators</span></span></b><span>Give that heat to the air.</span></li>
+    <li><b><i style="--c:#3b7488"></i><span><span data-part="cons">Conservator</span></span></b><span>Keeps the tank full as the oil swells and shrinks.</span></li>
+    <li><b><i style="--c:#c03028"></i><span><span data-part="relay">Relays</span> &amp; <span data-part="marsh">gauges</span></span></b><span>Watch for trouble and call for help.</span></li>
+    <li><b><i style="--c:#3b7488"></i><span><span data-part="hvbox">Cable boxes</span></span></b><span>Bring 11 kV in at one end, take 433 V out at the other.</span></li>
+   </ol>
+   <p>The principle is the one in the <a href="transformer.html">single-phase transformer</a>. The rest of this page is about what changes when the rating is 500 times larger.</p>
+  </section>
+  <section class="ch" data-n="Three-limb core">
+   <div class="kick mono">A core with three limbs</div>
+   <p>Three separate single-phase transformers would need six limbs. Three-phase needs only three. The fluxes of the phases are 120° apart, so at every instant they add up to zero, and what goes up one limb comes down the other two. No return path is needed.</p>
+   <p>The <span data-part="core">core</span> is stepped. It is built from packets of sheets in several widths, so that each limb is close to round. Round coils then fit it closely, waste little copper, and withstand the forces of a short circuit better than square ones.</p>
+   <p>Each limb is about 250 mm across and works at a peak of 1.6 T. The sheets are grain-oriented silicon steel, and the corners are cut at an angle and overlapped to keep the losses down.</p>
+  </section>
+  <section class="ch" data-n="LV winding">
+   <div class="kick mono">The low-voltage winding</div>
+   <p>The <span data-part="lv">low-voltage winding</span> goes next to the core, because it needs the least insulation from it. It carries 1333 A at full load, so it has few turns of very thick conductor: just 16 turns of copper strip or foil on each limb.</p>
+   <p>The three are joined in star. One end of each meets at a heavy copper bar, the <span data-part="star">star point</span>, which becomes the neutral. That gives 433 V between lines and 250 V from line to neutral, so the same supply runs motors and lights.</p>
+   <p>Each turn has 15.6 V across it. That is about thirteen times as much as in the 2 kVA transformer, mainly because the core is that much larger in section.</p>
+  </section>
+  <section class="ch" data-n="HV winding and insulation">
+   <div class="kick mono">The high-voltage winding</div>
+   <p>Round the outside goes the <span data-part="hv">high-voltage winding</span>: 704 turns of paper-covered copper, carrying only 30 A in each phase. It is wound as a stack of flat discs with gaps between them, so that oil can reach every one.</p>
+   <p>The blue limb is shown in section. From the core outwards: a <span data-part="ins">pressboard</span> cylinder, the low-voltage winding, an oil duct, a second cylinder, a second duct and the high-voltage discs. Oil and board together stand far more voltage than either alone.</p>
+   <p>The gap half-way up is where the <span data-part="taps">tappings</span> come out. Placing them in the middle keeps the two windings balanced in height. If one were longer than the other, a short circuit would push them apart lengthways with great force.</p>
+   <p>The <span data-part="clamps">steel frame</span> and tie rods hold everything tight against those forces.</p>
+  </section>
+  <section class="ch" data-n="Vector group">
+   <div class="kick mono">How it is connected: Dyn11</div>
+   <p>The high-voltage windings are joined in <span data-part="delta">delta</span>, the end of each to the start of the next. The low-voltage windings are in <span data-part="star">star</span>, with the neutral brought out. The name Dyn11 says all of that: <b>D</b> for the HV delta, <b>y</b> for the LV star, <b>n</b> for the neutral.</p>
+   <figure class="plot"><svg id="clock" role="img" aria-label="HV windings in delta, LV windings in star, and a clock face with the HV voltage at 12 and the LV voltage at 11"></svg></figure>
+   <p>The 11 is a time on a clock. Set the HV line voltage at 12 and the LV line voltage points to 11 o’clock: it leads by 30°. Two transformers can share a load only if their clock numbers agree. If they do not, a large current circulates between them even with nothing connected.</p>
+   <p>The delta has another use. A load that is unbalanced between phases, as lighting always is, sends current back through the neutral, and the delta lets the core stay balanced.</p>
+  </section>
+  <section class="ch" data-n="Tap changer">
+   <div class="kick mono">The tap changer</div>
+   <p>The 11 kV line is seldom exactly 11 kV. The <span data-part="taps">tap switch</span> adds or removes a few turns of the high-voltage winding to make up for it: five positions, 2.5% apart.</p>
+   <label class="dial" for="sup">11 kV line <input id="sup" type="range" min="10200" max="11700" step="25" value="11000"></label>
+   <div class="pick" id="tap" role="group" aria-label="Tap position"><button type="button" value="0" aria-pressed="false">1</button><button type="button" value="1" aria-pressed="false">2</button><button type="button" value="2" aria-pressed="true">3</button><button type="button" value="3" aria-pressed="false">4</button><button type="button" value="4" aria-pressed="false">5</button></div>
+   <dl class="read" id="read"></dl>
+   <p style="margin-top:1em">Lower the line voltage and find the tap that brings the output back to 433 V. Fewer HV turns mean more volts on each turn, and so a higher output.</p>
+   <p>This is an off-circuit switch. It must be moved only when the transformer is dead, because its contacts cannot break current: moving it live would draw an arc under the oil. The handle is kept padlocked.</p>
+  </section>
+  <section class="ch" data-n="Oil and cooling">
+   <div class="kick mono">Oil and cooling</div>
+   <p>At full load this transformer loses 7.7 kW as heat, about as much as four electric room heaters. The oil carries it away without any pump. Oil warmed by the windings expands, becomes lighter and rises. It passes into the top of the <span data-part="rads">radiators</span>, cools as it sinks between the fins, and returns to the bottom of the <span data-part="tank">tank</span>.</p>
+   <p>This is ONAN cooling: <b>o</b>il <b>n</b>atural, <b>a</b>ir <b>n</b>atural. The oil flows by itself, and so does the air outside. Add fans to blow on the same radiators and the rating rises; that is ONAF.</p>
+   <p>The oil may rise 50 °C above the air around it, and the windings 55 °C on average. The oil also insulates, but only while it is clean and dry. A little water spoils it, so it is sampled and tested, and filtered when needed. Valves on each radiator let one be removed without draining the tank.</p>
+  </section>
+  <section class="ch" data-n="Conservator and breather">
+   <div class="kick mono">Conservator and breather</div>
+   <p>Oil swells by about 7% when it warms by 100 °C. The <span data-part="cons">conservator</span> is a drum above the tank that takes up the change, so the tank itself is always full and the windings never come out of the oil.</p>
+   <p>As the oil cools and shrinks, air has to come in. Here a rubber bag floats inside the drum, and only the inside of the bag meets the outside air. Oxygen and moisture never touch the oil.</p>
+   <p>Even so, the air is cleaned on its way in. The <span data-part="breather">breather</span> passes it through a small cup of oil, which catches dust, and then through silica gel, which soaks up water. Fresh gel of this kind is blue and turns pink as it fills. A dial, the <span data-part="mog">oil level gauge</span>, is worked by a float through a magnet, so nothing has to pass through the wall.</p>
+  </section>
+  <section class="ch" data-n="Buchholz relay">
+   <div class="kick mono">The relay that listens for faults</div>
+   <p>Any fault under the oil makes gas. The <span data-part="relay">Buchholz relay</span> sits in the pipe between tank and conservator, at the point every bubble must pass on its way up. It holds two floats.<span class="fn"><span class="fn-pop">Developed by Max Buchholz in Germany in 1921, and still the standard first line of protection for transformers with a conservator.</span></span></p>
+   <div class="pick" id="fault" role="group" aria-label="Condition"><button type="button" value="0" aria-pressed="true">Healthy</button><button type="button" value="1" aria-pressed="false">Slow fault</button><button type="button" value="2" aria-pressed="false">Sudden fault</button></div>
+   <p id="faultT" aria-live="polite" style="min-height:5.2em"></p>
+   <p>Two more devices back it up. If the pressure shoots up, the <span data-part="prv">pressure relief valve</span> opens within milliseconds and reseals. Thermometers for the oil and the windings, read in the <span data-part="marsh">marshalling box</span>, raise an alarm first and trip the breaker if the temperature goes on rising.</p>
+  </section>
+  <section class="ch" data-n="Bushings and cable boxes">
+   <div class="kick mono">Bushings and cable boxes</div>
+   <p>A live conductor has to pass through an earthed steel wall. The <span data-part="bush">bushings</span> do it: hollow porcelain insulators with a copper rod down the middle. Their ribs, called sheds, lengthen the path that a surface leak would have to take.</p>
+   <p>At the <span data-part="hvbox">high-voltage end</span> one three-core cable is enough for 52.5 A. Its ends are fitted with stress-control sleeves, because the electric field crowds together where the cable’s screen stops. At the <span data-part="lvbox">low-voltage end</span> the current is 1333 A, so there are thick copper busbars and three cables side by side.</p>
+   <p>The <span data-part="neutral">neutral</span> has its own bushing on the cover and is taken straight to earth. A current transformer round it measures any current coming back that way, which is a sure sign of an earth fault.</p>
+  </section>
+  <section class="ch" data-n="In section">
+   <div class="kick mono">Put together, in section</div>
+   <p>With the front half of the casing cut away you can see how little of a transformer is transformer. The <span data-part="active">core and windings</span> fill the middle of the tank. Around them is a carefully chosen margin of oil, wide enough to hold off 11 kV and to let the hot oil rise.</p>
+   <p>Follow a unit of energy. It enters by the <span data-part="hvbox">cable box</span> on the left at 11 000 V, circulates in the <span data-part="hv">outer windings</span>, crosses to the <span data-part="lv">inner ones</span> as flux, and leaves on the right at 433 V. A thousand kilowatts go through, and less than 1% is lost. There are no moving parts at all, apart from the slowly circulating oil.</p>
+  </section>
+ </div>
+</main>
+
+<section class="band" id="losses" data-n="Where the power goes">
+ <div class="in">
+  <div class="kick mono">Appendix A</div>
+  <h2>Where the power goes</h2>
+  <p class="lead">At full load the losses total 7700 W, and at half load 2790 W. These are the limits set for a 1000 kVA, 11 kV unit at energy efficiency Level 2 in the Maharashtra utility’s specification. Two figures are enough to separate the losses, as Appendix C shows.</p>
+  <div class="bars">
+   <div class="bar"><p><b>Load loss</b><br>Mostly <i>I</i>²<i>R</i> in the windings; grows with the square of the load</p><div class="track"><i style="width:72.0%"></i><span>6,547 W</span></div></div>
+   <div class="bar"><p><b>No-load loss</b><br>Core loss; the same day and night, loaded or not</p><div class="track"><i style="width:12.7%"></i><span>1,153 W</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="rating-plate" data-n="The rating plate">
+ <div class="in">
+  <div class="kick mono">Appendix B</div>
+  <h2>The rating plate, line by line</h2>
+  <table class="tab"><thead><tr><th class="mono" scope="col">Item</th><th class="mono" scope="col">Plate</th><th class="mono" scope="col">What it tells you</th></tr></thead><tbody>
+   <tr><th scope="row">Rating</th><td class="v">1000 kVA</td><td>Continuous, with natural cooling.</td></tr>
+   <tr><th scope="row">Voltage</th><td class="v">11 000 / 433 V</td><td>No-load line voltages at tap 3. The 433 V allows for the drop on load, leaving about 415 V for the user.</td></tr>
+   <tr><th scope="row">Current</th><td class="v">52.5 / 1333 A</td><td>Full-load line currents.</td></tr>
+   <tr><th scope="row">Vector group</th><td class="v">Dyn11</td><td>HV in delta, LV in star with neutral, LV leading by 30°.</td></tr>
+   <tr><th scope="row">Cooling</th><td class="v">ONAN</td><td>Oil natural, air natural.</td></tr>
+   <tr><th scope="row">Impedance</th><td class="v">5 %</td><td>The share of rated voltage that drives full-load current through a short circuit. It sets the fault current.</td></tr>
+   <tr><th scope="row">Tappings</th><td class="v">±5 % in 2.5 % steps</td><td>On the HV side, changed with the transformer switched off.</td></tr>
+   <tr><th scope="row">Temperature rise</th><td class="v">50 / 55 °C</td><td>Top oil and average winding, above the air around.</td></tr>
+   <tr><th scope="row">Insulation level</th><td class="v">75 kVp / 28 kV</td><td>Lightning impulse and one-minute test voltages for the HV winding.</td></tr>
+  </tbody></table>
+ </div>
+</section>
+
+<section class="band" id="worked-example" data-n="Worked example">
+ <div class="in">
+  <div class="kick mono">Appendix C</div>
+  <h2>Ratings and losses, worked through</h2>
+  <p class="lead">Total losses: 7700 W at full load and 2790 W at half load.</p>
+  <ol class="steps">
+   <li><span>HV line current</span><span>1 000 000 ÷ (√3 × 11 000)</span><b>52.5 A</b></li>
+   <li><span>LV line current</span><span>1 000 000 ÷ (√3 × 433)</span><b>1333 A</b></li>
+   <li><span>Turns ratio, per phase</span><span>11 000 ÷ (433 ÷ √3) = 11 000 ÷ 250</span><b>44</b></li>
+   <li><span>Load loss at full load</span><span>(7700 − 2790) ÷ (1 − ¼)</span><b>6547 W</b></li>
+   <li><span>No-load loss</span><span>7700 − 6547</span><b>1153 W</b></li>
+   <li><span>Load for best efficiency</span><span>√(1153 ÷ 6547)</span><b>42 %</b></li>
+   <li><span>Efficiency at full load, unity p.f.</span><span>1 000 000 ÷ 1 007 700</span><b>99.24 %</b></li>
+   <li><span>LV fault current, strong supply</span><span>1333 ÷ 0.05</span><b>26.7 kA</b></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" id="viva" data-n="Viva questions">
+ <div class="in">
+  <div class="kick mono">Appendix D</div>
+  <h2>Six viva questions</h2>
+  <div class="viva">
+   <details><summary>Why is the low-voltage winding placed next to the core?</summary><p>The core is earthed. The low-voltage winding needs less insulation from it, and the high-voltage winding stays accessible on the outside for its tappings.</p></details>
+   <details><summary>Why are the tappings on the high-voltage side?</summary><p>The current there is small, so the switch contacts are light. There are also many turns, so the voltage can be adjusted in fine steps.</p></details>
+   <details><summary>What does the 11 in Dyn11 mean?</summary><p>With the HV line voltage at 12 o’clock, the LV line voltage is at 11 o’clock, so it leads by 30°.</p></details>
+   <details><summary>Why is a distribution transformer designed for best efficiency well below full load?</summary><p>It is switched on day and night but fully loaded for only a few hours, so the core loss runs all the time. A low core loss gives a better all-day efficiency.</p></details>
+   <details><summary>What is the difference between the alarm and the trip of a Buchholz relay?</summary><p>Slowly collecting gas lowers the upper float and raises an alarm. A sudden surge of oil tips the lower float and trips the circuit breaker.</p></details>
+   <details><summary>What must match before two transformers are paralleled?</summary><p>Voltage ratio, vector group, phase sequence and polarity. Their percentage impedances should also be close, so that they share the load in proportion.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="next" aria-label="Next machine">
+ <a href="dc-motor.html"><span class="mono">Next machine</span><b>DC shunt motor</b><span>1.5 kW · 220 V</span><img src="media/machines/dc-motor.webp" alt="" loading="lazy" width="640" height="560"></a>
+</section>
+
+<nav aria-label="Sections on this page"><ol class="toc" id="toc"></ol></nav>
+<footer>
+ <p>Prepared by Dr M. V. Srikanth, EEE, VWU</p>
+ <p><a href="index.html">Machines</a> · <a href="substation.html">Power systems</a> · <a href="digital.html">Digital</a> · <a href="films.html">Films</a></p>
+ <p>Page style after “Anatomy of a watch” by Anthony Morris &amp; Claude</p>
+</footer>
+
+<!-- 3D library, kept in this folder so the page also works offline -->
+<script src="js/vendor/three.min.js"></script>
+<script src="js/vendor/lines/LineSegmentsGeometry.js"></script>
+<script src="js/vendor/lines/LineGeometry.js"></script>
+<script src="js/vendor/lines/LineMaterial.js"></script>
+<script src="js/vendor/lines/LineSegments2.js"></script>
+<script src="js/vendor/lines/Line2.js"></script>
+<!-- the scroll figure and shared parts, then this machine -->
+<script src="js/anatomy/shapes.js"></script>
+<script src="js/anatomy/stage.js"></script>
+<script src="js/anatomy/kit.js"></script>
+<script src="js/anatomy/distribution-transformer.js"></script>
+</body>
+</html>
